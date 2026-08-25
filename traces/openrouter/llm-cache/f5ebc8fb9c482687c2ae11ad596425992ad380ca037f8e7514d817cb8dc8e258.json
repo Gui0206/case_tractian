@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "request_specialist", "arguments": {"analysis_id": "an_9902", "justification": "RMS values have exceeded alarm_threshold (2.6 mm/s) since 2026-07-01, indicating potential bearing fault, yet analysis an_9902 remains pending with limitation processing_delayed; specialist review may expedite insight generation."}}], "content": null}

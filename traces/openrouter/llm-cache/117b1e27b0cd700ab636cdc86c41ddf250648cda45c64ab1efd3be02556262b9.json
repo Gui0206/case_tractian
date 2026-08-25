@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "request_specialist", "arguments": {"analysis_id": "an_9902", "justification": "User reports bearing_fault insight not convincing despite high confidence (0.78) and established baseline; analysis pending with processing_delayed limitation; specialist review needed to validate."}}], "content": null}

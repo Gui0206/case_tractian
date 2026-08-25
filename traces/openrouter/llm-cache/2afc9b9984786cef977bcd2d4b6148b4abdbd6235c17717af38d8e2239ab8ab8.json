@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "request_specialist", "arguments": {"justification": "Usuário questiona validade do insight de falha de rolamento (BPFO amplitude 2,3x baseline) apesar de alta severidade e confiança 0,78; solicita revisão especialista devido à percepção de comportamento estranho e limitação processing_delayed.", "analysis_id": "an_9902"}}], "content": null}

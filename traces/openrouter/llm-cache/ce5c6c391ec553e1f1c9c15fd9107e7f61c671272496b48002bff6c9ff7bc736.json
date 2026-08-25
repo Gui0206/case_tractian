@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "update_asset_config", "arguments": {"asset_id": "asset_V301", "changes": {"criticality": "medium"}, "justification": "Usuário informou que o ventilador não é mais crítico para produção; asset_V301 atualmente possui criticality high (evidência get_asset). Alterando para medium conforme solicitação."}}], "content": null}

@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_model", "arguments": {"model_id": "model_3.2.1"}}], "content": null}

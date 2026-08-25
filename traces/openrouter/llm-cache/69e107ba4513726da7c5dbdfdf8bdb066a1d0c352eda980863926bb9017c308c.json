@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "request_specialist", "arguments": {"justification": "Baseline invalidated, analysis stale; current spectrum shows BPFO amplitude at reference level, suggesting fault may have resolved post-bearing replacement; specialist review needed to confirm status and update insight.", "analysis_id": "an_9906"}}], "content": null}

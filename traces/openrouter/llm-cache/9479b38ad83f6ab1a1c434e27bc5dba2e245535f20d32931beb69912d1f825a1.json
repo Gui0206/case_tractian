@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "escalate_case", "arguments": {"justification": "Asset asset_C710 is critical with sensor online, but list_analyses returned unavailable, preventing verification of the insight that user finds unconvincing; specialist review required."}}], "content": null}

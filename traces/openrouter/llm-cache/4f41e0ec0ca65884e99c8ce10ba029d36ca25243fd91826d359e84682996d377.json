@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "escalate_case", "arguments": {"justification": "Baseline invalidated, detection mode baseline analyses unreliable, conflicting analyses, model version 3.2.1 not found in registry, data quality good, user requests retraining to improve accuracy for high rotation spindle."}}], "content": null}

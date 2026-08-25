@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "request_specialist", "arguments": {"analysis_id": "an_9906", "justification": "Baseline invalidated após substituição de rolamento em asset_B204; análise ainda indica BPFO alto; necessário revisão especialista para confirmar se falha persiste ou se é artefato de baseline desatualizado."}}], "content": null}

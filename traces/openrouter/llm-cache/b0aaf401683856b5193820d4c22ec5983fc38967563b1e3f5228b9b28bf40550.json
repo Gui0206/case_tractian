@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "reprocess_analysis", "arguments": {"justification": "RMS ultrapassou alarm_threshold (2.646 > 2.6) em 2026-07-01, análise an_9902 de falha de rolamento está pendente com limitação processing_delayed; reprocessar para gerar insight.", "analysis_id": "an_9902"}}], "content": null}

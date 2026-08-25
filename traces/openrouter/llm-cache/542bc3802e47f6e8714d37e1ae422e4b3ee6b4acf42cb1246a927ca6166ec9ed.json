@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "escalate_case", "arguments": {"justification": "Sensor do asset_G501 está offline, indicando necessidade de intervenção física para verificação ou substituição, além do usuário ter solicitado explicitamente suporte de campo."}}], "content": null}

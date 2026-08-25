@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "request_specialist", "arguments": {"justification": "User reports strange compressor behavior and doubts bearing fault insight; analysis an_9902 shows high severity bearing fault with confidence 0.78 but status pending and user seeks expert validation.", "analysis_id": "an_9902"}}], "content": null}

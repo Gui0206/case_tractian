@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "reprocess_analysis", "arguments": {"justification": "After bearing replacement on asset_B204, baseline is invalidated; reprocessing analysis an_9906 to update with latest data and verify if bearing fault persists.", "analysis_id": "an_9906"}}], "content": null}

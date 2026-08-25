@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "escalate_case", "arguments": {"justification": "Sensor do asset_G501 está offline, análises inconclusivas por dados insuficientes; usuário solicita suporte de campo para verificar sensor e condição da máquina."}}], "content": null}

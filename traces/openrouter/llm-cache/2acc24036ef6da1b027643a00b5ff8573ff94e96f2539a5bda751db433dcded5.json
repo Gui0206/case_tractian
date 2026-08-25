@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "escalate_case", "arguments": {"justification": "Sensor do asset_G501 está offline (sensor_status: offline) e não há dados de vibração disponíveis, impossibilitando análise remota; necessita de intervenção presencial para verificação e possível substituição/reparo do sensor."}}], "content": null}

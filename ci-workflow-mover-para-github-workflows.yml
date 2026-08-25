@@ -1,0 +1,69 @@
+# CI do Plantonista & Bancada.
+#
+# O que roda em todo push/PR:
+#   - suíte determinística completa (gate, camadas, calibração, políticas, juiz,
+#     regressão, integração LLM offline) — sem chave, sem rede, sem custo;
+#   - os testes que exigem a API industrial ou chave de LLM pulam sozinhos
+#     (marcados com skipif) — o job "api" os cobre quando o material está acessível.
+#
+# Gate de regressão de prompt: o job "regression-gate" falha o PR se qualquer
+# mudança em skills/prompt/tools alterar o fingerprint SEM um novo baseline
+# commitado junto — força a disciplina "mudou o prompt, roda a suíte".
+name: ci
+
+on:
+  push: {branches: [main]}
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -e ".[dev]" pyyaml
+      - run: pytest -q
+
+  api-integration:
+    # Sobe a API oficial (o repositório do material precisa estar acessível —
+    # ajuste MATERIAL_REPO ou baixe o artefato) e roda a suíte completa,
+    # incluindo os testes de ponta a ponta e a validação do harness.
+    runs-on: ubuntu-latest
+    if: ${{ vars.MATERIAL_REPO != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.MATERIAL_REPO }}
+          path: material
+          token: ${{ secrets.MATERIAL_TOKEN }}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -e ".[dev]" pyyaml fastapi uvicorn pandas pyarrow
+      - run: |
+          cd material && nohup python -m uvicorn api.app.main:app --port 8000 &
+          sleep 5
+      - run: TRACTIAN_MATERIAL=$PWD/material pytest -q
+
+  regression-gate:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -e ".[dev]" pyyaml
+      - name: Fingerprint mudou? Então o baseline precisa vir junto no PR
+        run: |
+          FP=$(python -c "from bancada.regression import prompt_fingerprint; print(prompt_fingerprint())")
+          echo "fingerprint: $FP"
+          CHANGED=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
+          if echo "$CHANGED" | grep -qE "plantonista/(skills/|agent.py|tools.py)"; then
+            if ! echo "$CHANGED" | grep -q "baseline.json"; then
+              echo "::error::Prompt/skills/tools mudaram (novo fingerprint $FP) sem novo baseline.json no PR."
+              echo "::error::Rode: python -m bancada.experiment --n 5 --fresh e commite traces/openrouter/baseline.json"
+              exit 1
+            fi
+          fi

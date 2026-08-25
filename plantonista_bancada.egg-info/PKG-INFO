@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: plantonista-bancada
+Version: 0.1.0
+Summary: Agente de suporte industrial (Plantonista) + harness de avaliação (Bancada) — Case Tractian × Inteli
+Requires-Python: >=3.10
+Requires-Dist: httpx>=0.27
+Requires-Dist: pydantic>=2.7
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0; extra == "dev"

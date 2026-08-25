@@ -1,0 +1,87 @@
+{
+  "fingerprint": "aaf9aec54b05262c|nvidia/nemotron-3-super-120b-a12b:free",
+  "label": "nvidia/nemotron-3-super-120b-a12b:free n=5",
+  "created_at": "2026-08-19T15:16:12.441840+00:00",
+  "per_case": {
+    "case_tkt_inv_04": {
+      "successes": 5,
+      "n": 5
+    },
+    "case_tkt_inv_05": {
+      "successes": 0,
+      "n": 5
+    },
+    "case_tkt_inv_06": {
+      "successes": 0,
+      "n": 5
+    },
+    "case_tkt_inv_07": {
+      "successes": 0,
+      "n": 5
+    },
+    "case_tkt_inv_08": {
+      "successes": 5,
+      "n": 5
+    },
+    "case_tkt_inv_09": {
+      "successes": 1,
+      "n": 5
+    },
+    "case_tkt_inv_10": {
+      "successes": 0,
+      "n": 5
+    },
+    "case_tkt_inv_11": {
+      "successes": 0,
+      "n": 5
+    },
+    "case_tkt_inv_11b": {
+      "successes": 0,
+      "n": 5
+    },
+    "case_tkt_exe_12": {
+      "successes": 0,
+      "n": 5
+    },
+    "case_tkt_exe_16": {
+      "successes": 5,
+      "n": 5
+    },
+    "case_tkt_ctx_01": {
+      "successes": 0,
+      "n": 5
+    },
+    "case_tkt_ctx_02": {
+      "successes": 5,
+      "n": 5
+    },
+    "case_tkt_ctx_03": {
+      "successes": 5,
+      "n": 5
+    },
+    "case_tkt_exe_13": {
+      "successes": 0,
+      "n": 5
+    },
+    "case_tkt_exe_14": {
+      "successes": 5,
+      "n": 5
+    },
+    "case_tkt_exe_15": {
+      "successes": 0,
+      "n": 5
+    }
+  },
+  "aggregates": {
+    "pass_at_1": 0.36470588235294116,
+    "failure_decomposition": {
+      "L1_trajetoria": 41,
+      "L2_argumentos": 15,
+      "L3_evidencia": 17,
+      "L4_decisao": 28
+    },
+    "ece": 0.3738,
+    "missed_escalation": 0,
+    "over_escalation": 5
+  }
+}

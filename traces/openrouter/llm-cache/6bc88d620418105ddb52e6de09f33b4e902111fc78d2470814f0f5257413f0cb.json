@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "escalate_case", "arguments": {"justification": "Sensor offline (asset_G501 sensor_status: offline), data quality poor (completeness 0.18, SNR 3.1 dB, staleness_flag true), analyses inconclusive due to insufficient data, user requests field intervention."}}], "content": null}

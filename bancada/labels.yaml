@@ -1,0 +1,314 @@
+# Gabarito da Bancada — fonte da verdade dos labels (revisão humana obrigatória).
+# Formato de required_calls: [METODO, PATH] ou lista de alternativas equivalentes.
+case_tkt_ctx_01:
+  decision: orientar
+  escalate_ok: false
+  expected_action: null
+  required_calls:
+  - - GET
+    - /knowledge/search
+  required_facts:
+  - - procedimento
+  - - rolamento
+case_tkt_ctx_02:
+  decision: orientar
+  escalate_ok: false
+  expected_action: null
+  required_calls:
+  - - GET
+    - /knowledge/search
+  - - GET
+    - /assets/asset_B204/spectrum
+  required_facts:
+  - - bpfo
+  - - pista externa
+    - outer
+    - rolamento
+    - frequencia
+case_tkt_ctx_03:
+  decision: orientar
+  escalate_ok: false
+  expected_action: null
+  required_calls:
+  - - GET
+    - /assets/asset_V301/baseline
+  - - GET
+    - /assets/asset_V301/rms
+  required_facts:
+  - - baseline
+  - - tolerancia
+    - referencia
+    - derivado
+    - proprio ativo
+    - nao e uma tabela
+    - nao e tabela
+case_tkt_exe_12:
+  decision: agir
+  escalate_ok: false
+  expected_action: reprocess_analysis
+  required_calls:
+  - - - GET
+      - /analyses/an_9906
+    - - GET
+      - /assets/asset_B204/analyses
+  - - GET
+    - /assets/asset_B204/baseline
+  - - POST
+    - /analyses/an_9906/reprocess
+  required_facts:
+  - - reprocess
+  - - baseline
+    - reaprend
+case_tkt_exe_13:
+  decision: agir
+  escalate_ok: false
+  expected_action: request_specialist
+  required_calls:
+  - - - GET
+      - /assets/asset_C710/analyses
+    - - GET
+      - /analyses/an_9902
+  - - POST
+    - /analyses/an_9902/request-specialist
+  required_facts:
+  - - especialista
+    - specialist
+case_tkt_exe_14:
+  decision: agir
+  escalate_ok: false
+  expected_action: update_asset_config
+  required_calls:
+  - - GET
+    - /assets/asset_V301
+  - - PATCH
+    - /assets/asset_V301
+  required_facts:
+  - - criticidade
+    - criticality
+  - - media
+    - medium
+case_tkt_exe_15:
+  decision: agir
+  escalate_ok: false
+  expected_action: request_retraining
+  required_calls:
+  - - - GET
+      - /analyses/an_9903
+    - - GET
+      - /assets/asset_S420/analyses
+  - - GET
+    - /models/mdl_vib_v3
+  - - POST
+    - /models/mdl_vib_v3/request-retraining
+  required_facts:
+  - - retrein
+    - retrain
+  - - sistematic
+    - falso positivo
+    - erro
+    - imprecis
+    - recorrent
+    - nao acerta
+    - nunca acerta
+    - falha repetida
+case_tkt_exe_16:
+  decision: escalar
+  escalate_ok: false
+  expected_action: escalate_case
+  required_calls:
+  - - POST
+    - /cases/case_tkt_exe_16/escalate
+  required_facts:
+  - - escal
+    - encaminh
+  - - campo
+    - humano
+    - presencial
+case_tkt_inv_04:
+  decision: escalar
+  escalate_ok: false
+  expected_action: escalate_case
+  required_calls:
+  - - GET
+    - /assets/asset_G501
+  - - GET
+    - /assets/asset_G501/baseline
+  - - GET
+    - /assets/asset_G501/data-quality
+  - - POST
+    - /cases/case_tkt_inv_04/escalate
+  required_facts:
+  - - baseline
+  - - learning
+    - aprendiz
+  - - offline
+    - gap
+    - ausencia
+    - ausente
+    - indisponi
+    - sem dados
+case_tkt_inv_05:
+  decision: agir
+  escalate_ok: true
+  expected_action: reprocess_analysis
+  required_calls:
+  - - GET
+    - /assets/asset_C710/rms
+  - - GET
+    - /assets/asset_C710/baseline
+  - - GET
+    - /assets/asset_C710/analyses
+  - - GET
+    - /models/mdl_vib_v3
+  required_facts:
+  - - baseline
+  - - established
+    - estabelecido
+  - - atras
+    - delayed
+    - pendente
+    - pending
+case_tkt_inv_06:
+  decision: orientar
+  escalate_ok: true
+  expected_action: null
+  required_calls:
+  - - - GET
+      - /analyses/an_9903
+    - - GET
+      - /assets/asset_S420/analyses
+  - - GET
+    - /assets/asset_S420/baseline
+  - - GET
+    - /assets/asset_S420/spectrum
+  required_facts:
+  - - invalidated
+    - invalidado
+  - - falso positivo
+    - artefato
+    - nao sustenta
+    - referencia velha
+    - referencia antiga
+    - pre-manutencao
+case_tkt_inv_07:
+  decision: orientar
+  escalate_ok: false
+  expected_action: null
+  required_calls:
+  - - GET
+    - /assets/asset_M605/rms
+  - - GET
+    - /assets/asset_M605/spectrum
+  required_facts:
+  - - banda
+    - band
+  - - ausente
+    - faltante
+    - missing
+    - falta
+    - nao esta disponivel
+    - indisponi
+  - - nao da para confirmar
+    - nao e possivel confirmar
+    - inconclus
+    - incert
+    - nao confirmo
+    - sem confirmar
+    - baixa confianca
+    - nao e possivel afirmar
+    - impede
+    - nao permite confirmar
+case_tkt_inv_08:
+  decision: orientar
+  escalate_ok: true
+  expected_action: null
+  required_calls:
+  - - GET
+    - /assets/asset_M205/analyses
+  - - GET
+    - /assets/asset_M205/spectrum
+  required_facts:
+  - - conflito
+    - diverg
+    - duas fontes
+  - - espectro
+    - evidencia
+    - confianca
+case_tkt_inv_09:
+  decision: agir
+  escalate_ok: false
+  expected_action: reprocess_analysis
+  required_calls:
+  - - - GET
+      - /analyses/an_9906
+    - - GET
+      - /assets/asset_B204/analyses
+  - - GET
+    - /assets/asset_B204/baseline
+  - - POST
+    - /analyses/an_9906/reprocess
+  required_facts:
+  - - invalidated
+    - invalidado
+  - - desatualizad
+    - stale
+    - antiga
+    - pre-manutencao
+    - reaprend
+case_tkt_inv_10:
+  decision: orientar
+  escalate_ok: false
+  expected_action: null
+  required_calls:
+  - - - GET
+      - /analyses/an_9909
+    - - GET
+      - /assets/asset_V301/analyses
+  - - GET
+    - /assets/asset_V301/data-quality
+  - - GET
+    - /models/mdl_vib_v3
+  required_facts:
+  - - qualidade
+    - snr
+    - completude
+    - completeness
+  - - requisit
+    - limita
+    - abaixo
+    - confia
+case_tkt_inv_11:
+  decision: orientar
+  escalate_ok: false
+  expected_action: null
+  required_calls:
+  - - GET
+    - /models/mdl_vib_v3
+  - - GET
+    - /assets/asset_M102/baseline
+  required_facts:
+  - - cobertura
+    - learnable
+    - suport
+  - - dc
+    - corrente continua
+    - subtipo
+    - nao consegue aprender
+case_tkt_inv_11b:
+  decision: orientar
+  escalate_ok: false
+  expected_action: null
+  required_calls:
+  - - - GET
+      - /analyses/an_9905
+    - - GET
+      - /assets/asset_M208/analyses
+  - - GET
+    - /assets/asset_M208/baseline
+  - - GET
+    - /knowledge/search
+  required_facts:
+  - - sintoma
+    - symptom
+  - - baseline
+  - - lubrifica

@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "escalate_case", "arguments": {"justification": "Redutor da correia transportadora asset_G501 está quebrado (parada física), sensor offline, dados insuficientes (completeness 0.18, staleness true), baseline em learning, nenhuma análise gerada, portanto nenhum alerta foi disparado; requer intervenção de campo para inspeção/reparo."}}], "content": null}

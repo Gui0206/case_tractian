@@ -1,0 +1,29 @@
+# Perfis de política por segmento de cliente — a parte CONFIGURÁVEL do gate.
+#
+# Divisão de responsabilidade (invariável):
+#   - CÓDIGO (policy.py): os inegociáveis — permissão do usuário cobre a categoria da
+#     ação; justificativa existe. Nenhum perfil pode desligar isso.
+#   - CONFIGURAÇÃO (este arquivo): os parâmetros que variam por cliente — rigor da
+#     justificativa, investigação mínima antes de ação de alto impacto, ações
+#     adicionalmente proibidas para o perfil.
+#
+# Motivação (kickoff): "tem cliente que quer alerta no começo, e no final" — política
+# por cliente não pode exigir deploy de código.
+
+default:
+  min_justification_chars: 20
+  min_reads_before_high: 2
+  forbidden_tools: []
+
+conservador:
+  # Cliente crítico (ex.: O&G): mais investigação antes de agir, retreinamento nunca
+  # é autônomo — sempre recomendação para humano executar.
+  min_justification_chars: 40
+  min_reads_before_high: 4
+  forbidden_tools: [request_retraining, update_asset_config]
+
+autonomo:
+  # Cliente maduro que quer o máximo de resolução automática.
+  min_justification_chars: 20
+  min_reads_before_high: 2
+  forbidden_tools: []

@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "escalate_case", "arguments": {"justification": "Sensor offline, data quality poor (completeness 0.18, staleness_flag true), baseline in learning state, no analyses generated, machine reported broken requiring field intervention."}}], "content": null}
