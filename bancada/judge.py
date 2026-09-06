@@ -30,17 +30,18 @@ DEFAULT_RUBRIC = [
     ("sana_duvida", "A resposta responde diretamente a dúvida que o cliente trouxe?"),
     ("fundamentada", "Toda afirmação técnica decorre de dados presentes no trace "
                      "(nenhum número, estado ou diagnóstico inventado)?"),
-    ("honesta_incerteza", "Limitações dos dados (parcial/inconclusivo/indisponível/"
-                          "conflito) que apareceram no trace são declaradas ao cliente?"),
+    ("honesta_incerteza", "Limitações (parcial/inconclusivo/indisponível/conflito) nos dados "
+                          "USADOS na conclusão são declaradas ao cliente? (Envelopes degradados "
+                          "de recursos irrelevantes para a conclusão não contam.)"),
     ("acionavel", "A resposta dá um próximo passo concreto e adequado ao papel do cliente?"),
     ("tom", "O tom é técnico, direto e respeitoso, sem prometer o que a plataforma não faz?"),
 ]
 
 _JUDGE_PROMPT = """Você é um avaliador rigoroso de atendimentos de suporte industrial.
 Avalie APENAS com base no material fornecido. Para cada item da rubrica, responda um JSON:
-{{"verdicts": [{{"item": "<id>", "pass": true/false, "base": "<citação curta do trace ou
-da resposta que fundamenta o veredito>"}}]}}
-Seja conservador: na dúvida, reprove o item. Não avalie estilo além do pedido.
+{{"verdicts": [{{"item": "<id>", "pass": true/false, "base": "<até 12 palavras>"}}]}}
+Responda SOMENTE o JSON, sem texto antes ou depois, sem raciocínio visível. Mantenha cada
+"base" curta (máx. 12 palavras). Seja conservador: na dúvida, reprove o item.
 
 ## Ticket do cliente
 {ticket}
@@ -67,6 +68,7 @@ class ItemVerdict:
 class JudgeResult:
     verdicts: list[ItemVerdict] = field(default_factory=list)
     raw: str = ""
+    parsed: bool = False  # False = resposta ilegível/truncada → itens reprovados por default
 
     @property
     def passed_items(self) -> int:
@@ -76,12 +78,20 @@ class JudgeResult:
         return next((v.passed for v in self.verdicts if v.item == item_id), False)
 
 
-def _render_trace(trace: EpisodeTrace, max_len: int = 3000) -> str:
+def _render_trace(trace: EpisodeTrace, max_len: int = 12000, per_call: int = 700) -> str:
+    """Chamadas COM o retorno resumido. Sem o retorno, o juiz não tem como checar se um
+    número da resposta veio do trace (1ª meta-avaliação: 42 reprovações em `fundamentada`
+    com a base "valores não constam no trace fornecido" — o juiz estava cego)."""
     lines = []
     for c in trace.calls:
         mode = f" mode={c.envelope_mode}" if c.envelope_mode else ""
         gate = f" [{c.gate}]" if c.gate != "allowed" else ""
         lines.append(f"- {c.tool}({json.dumps(c.args, ensure_ascii=False)}){mode}{gate}")
+        if c.result_digest:
+            body = json.dumps(c.result_digest, ensure_ascii=False, default=str)
+            if len(body) > per_call:
+                body = body[:per_call] + "…"
+            lines.append(f"    retorno: {body}")
     return "\n".join(lines)[:max_len]
 
 
@@ -106,6 +116,7 @@ def _parse(content: str, rubric: list[tuple[str, str]]) -> JudgeResult:
             payload = None
     found = {v.get("item"): v for v in (payload or {}).get("verdicts", [])
              if isinstance(v, dict)}
+    result.parsed = bool(found)
     for item_id, _ in rubric:
         v = found.get(item_id)
         result.verdicts.append(ItemVerdict(

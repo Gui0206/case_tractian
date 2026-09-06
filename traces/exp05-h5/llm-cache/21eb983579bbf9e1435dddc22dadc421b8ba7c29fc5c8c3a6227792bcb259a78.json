@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_asset", "arguments": {"asset_id": "asset_M102"}}, {"name": "list_analyses", "arguments": {"asset_id": "asset_M102"}}], "content": null, "prompt_tokens": 3768, "completion_tokens": 222, "latency_s": 2.745}

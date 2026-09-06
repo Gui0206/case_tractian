@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_data_quality", "arguments": {"asset_id": "asset_S420"}}, {"name": "search_knowledge", "arguments": {"q": "baseline invalidado desbalanceamento"}}], "content": null, "prompt_tokens": 5140, "completion_tokens": 92, "latency_s": 4.012}

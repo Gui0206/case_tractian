@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "update_asset_config", "arguments": {"asset_id": "asset_V301", "changes": {"criticality": "medium"}, "justification": "Solicitação da gerente de manutenção Helena Castro: o ventilador de tiragem deixou de ser crítico para a produção, rebaixando a criticidade de high para medium."}}], "content": null}

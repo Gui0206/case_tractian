@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_rms", "arguments": {"asset_id": "asset_G501"}}, {"name": "search_knowledge", "arguments": {"q": "gearbox baixa rotação detecção sintomática baseline não aprende"}}], "content": "RMS veio `unavailable` — vou tentar novamente e buscar o procedimento de referência para gearbox de baixa rotação.\n\n"}

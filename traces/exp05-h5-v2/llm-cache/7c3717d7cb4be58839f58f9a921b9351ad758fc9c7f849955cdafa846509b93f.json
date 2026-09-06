@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_analysis", "arguments": {"analysis_id": "an_9902"}}, {"name": "get_baseline", "arguments": {"asset_id": "asset_C710"}}, {"name": "get_spectrum", "arguments": {"asset_id": "asset_C710"}}, {"name": "get_model", "arguments": {"model_id": "mdl_vib_v3"}}], "content": null, "prompt_tokens": 3855, "completion_tokens": 296, "latency_s": 3.566}

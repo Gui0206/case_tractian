@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_model", "arguments": {"model_id": "mdl_vib_v3"}}, {"name": "search_knowledge", "arguments": {"q": "baseline invalidado após manutenção reaprendizado reprocesso insight stale"}}], "content": "O espectro pós-manutenção já mostra BPFO normalizado. Vou confirmar requisitos do modelo e o procedimento pós-manutenção."}

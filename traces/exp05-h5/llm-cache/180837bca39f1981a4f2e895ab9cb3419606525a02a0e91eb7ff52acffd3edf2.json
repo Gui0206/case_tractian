@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "reprocess_analysis", "arguments": {"analysis_id": "an_9906", "justification": "Insight stale gerado em 09/07 com baseline invalidado em 11/07 apos troca de rolamento. Modelo delayed. Reprocessamento necessario com dados atuais."}}], "content": null, "prompt_tokens": 5389, "completion_tokens": 69, "latency_s": 2.157}

@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "escalate_case", "arguments": {"justification": "Redutor crítico G501 quebrou e exige intervenção de campo. Sem aviso porque o sensor está offline e não há baseline (state=learning, learnable=false); o modelo mdl_vib_v3 só suporta gearbox de forma sintomática, não por desvio. Dados com completude 0,18 e SNR 3,1 dB."}}], "content": null}

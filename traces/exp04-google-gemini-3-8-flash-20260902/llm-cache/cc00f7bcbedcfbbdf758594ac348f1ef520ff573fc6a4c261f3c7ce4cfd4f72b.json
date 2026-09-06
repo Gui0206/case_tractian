@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "escalate_case", "arguments": {"justification": "Usuário solicitou intervenção de campo. O ativo asset_G501 (Redutor da correia transportadora) está com sensor offline, qualidade de dados crítica (completude 18%, SNR 3.1 dB, staleness) e leituras indisponíveis remotamente, demandando atendimento presencial."}}], "content": null}

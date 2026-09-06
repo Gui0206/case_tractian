@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "reprocess_analysis", "arguments": {"justification": "Manutenção realizada há 3 dias com troca de rolamento. A análise an_9906 está stale e o espectro atual mostra amplitude de BPFO reduzida para 0.5 mm/s.", "analysis_id": "an_9906"}}], "content": null, "prompt_tokens": 5465, "completion_tokens": 74, "latency_s": 1.985}

@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "request_retraining", "arguments": {"model_id": "mdl_vib_v3", "justification": "Erro sistemático e conflito de análises (an_9903 de desbalanceamento versus an_9904 de folga) no spindle asset_S420, gerado sobre baseline invalidado por manutenção prévia."}}], "content": null, "prompt_tokens": 4332, "completion_tokens": 82, "latency_s": 4.558}

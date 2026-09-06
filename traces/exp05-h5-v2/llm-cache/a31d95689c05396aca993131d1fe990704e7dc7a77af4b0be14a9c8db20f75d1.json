@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "search_knowledge", "arguments": {"q": "sensor_status degraded"}}], "content": null, "prompt_tokens": 4695, "completion_tokens": 19, "latency_s": 1.912}

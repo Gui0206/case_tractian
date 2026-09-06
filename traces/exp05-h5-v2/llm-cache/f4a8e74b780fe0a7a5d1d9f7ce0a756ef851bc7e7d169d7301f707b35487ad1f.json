@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "escalate_case", "arguments": {"justification": "Ativo asset_G501 (Redutor da correia transportadora) com sensor offline (pt_G501_de), completude de 18%, dados desatualizados e ausência de espectro/RMS. Usuário solicita intervenção de campo."}}], "content": null, "prompt_tokens": 4083, "completion_tokens": 75, "latency_s": 2.098}

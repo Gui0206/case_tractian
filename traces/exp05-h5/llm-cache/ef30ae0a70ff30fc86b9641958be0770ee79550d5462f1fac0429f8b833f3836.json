@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "search_knowledge", "arguments": {"q": "motor_dc"}}], "content": null, "prompt_tokens": 3866, "completion_tokens": 18, "latency_s": 2.799}

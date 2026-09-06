@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "escalate_case", "arguments": {"justification": "Ativo crítico asset_G501 (Redutor da correia) com sensor pt_G501_de offline, completude de dados em 18%, dados desatualizados (staleness_flag=true) e solicitação explícita do coordenador para atendimento presencial em campo."}}], "content": null}

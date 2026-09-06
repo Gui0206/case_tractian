@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_user_context", "arguments": {}}, {"name": "get_asset", "arguments": {"asset_id": "asset_S420"}}, {"name": "list_analyses", "arguments": {"asset_id": "asset_S420"}}], "content": "Vou investigar o insight, o baseline e o espectro real do ativo antes de qualquer conclusão.\n\n", "prompt_tokens": 4210, "completion_tokens": 192, "latency_s": 4.187}

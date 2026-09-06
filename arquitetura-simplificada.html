@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arquitetura Plantonista × Bancada</title>
+<style>
+  :root { --bg: #fcfcfb; --ink: #1a1a18; --muted: #6b6b66; --accent: #2a78d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161614; --ink: #e8e8e4; --muted: #9a9a94; --accent: #6aa5e8; }
+  }
+  body { margin: 0; padding: 32px 16px; background: var(--bg); color: var(--ink);
+         font-family: -apple-system, "Segoe UI", Roboto, sans-serif; }
+  figure { margin: 0 auto; max-width: 1040px; }
+  svg { max-width: 100%; height: auto; display: block; }
+  figcaption { margin-top: 14px; font-size: 14px; color: var(--muted); line-height: 1.5; }
+</style>
+</head>
+<body>
+<figure>
+<svg viewBox="0 0 1000 540" role="img" color="var(--ink)"
+     aria-label="Arquitetura: o ticket entra no Plantonista (loop LLM, gate de política, API Tractian), cada episódio vira uma linha do traces.jsonl, e a Bancada corrige o trace em 4 camadas contra o gabarito, gerando o relatório e o baseline; o gate de regressão realimenta ajustes de prompt.">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+
+  <!-- ===== Ticket ===== -->
+  <rect x="20" y="230" width="130" height="64" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="85" y="256" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Ticket</text>
+  <text x="85" y="274" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.7">cases.json (17)</text>
+  <line x1="150" y1="262" x2="184" y2="262" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ===== Plantonista (agente) ===== -->
+  <rect x="190" y="60" width="280" height="392" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+  <text x="330" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">PLANTONISTA (agente)</text>
+
+  <rect x="220" y="112" width="220" height="54" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="330" y="134" text-anchor="middle" font-size="12.5" font-weight="600" fill="currentColor">Loop ReAct — LLM</text>
+  <text x="330" y="151" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.7">OpenRouter · 16 tools tipadas</text>
+
+  <line x1="300" y1="166" x2="300" y2="212" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="292" y="193" text-anchor="end" font-size="11" fill="currentColor" opacity="0.8">escolhe tool</text>
+
+  <rect x="220" y="216" width="220" height="54" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="330" y="238" text-anchor="middle" font-size="12.5" font-weight="600" fill="currentColor">Gate de política</text>
+  <text x="330" y="255" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.7">permissões em código, não em prompt</text>
+
+  <line x1="300" y1="270" x2="300" y2="316" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="292" y="297" text-anchor="end" font-size="11" fill="currentColor" opacity="0.8">permitido</text>
+
+  <rect x="220" y="320" width="220" height="54" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="330" y="342" text-anchor="middle" font-size="12.5" font-weight="600" fill="currentColor">API industrial Tractian</text>
+  <text x="330" y="359" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.7">dados de ativos, análises, espectros</text>
+
+  <!-- retorno do envelope: API -> LLM (lado direito, tracejada) -->
+  <path d="M 440 347 C 466 347, 466 139, 440 139" fill="none" stroke="currentColor" stroke-width="1.5"
+        stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <text x="474" y="238" text-anchor="start" font-size="11" fill="currentColor" opacity="0.8">envelope</text>
+  <text x="474" y="253" text-anchor="start" font-size="11" fill="currentColor" opacity="0.8">{mode, notes, data}</text>
+
+  <text x="330" y="404" text-anchor="middle" font-size="11.5" fill="currentColor" opacity="0.85">termina com decisão:</text>
+  <text x="330" y="422" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">orientar · agir · escalar</text>
+
+  <!-- ===== traces.jsonl (o contrato) ===== -->
+  <line x1="470" y1="418" x2="560" y2="316" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrA)"/>
+  <text x="500" y="386" text-anchor="start" font-size="11" fill="var(--accent)">grava cada episódio</text>
+
+  <rect x="545" y="230" width="150" height="80" rx="9" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+  <text x="620" y="262" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent)">traces.jsonl</text>
+  <text x="620" y="281" text-anchor="middle" font-size="11" fill="var(--accent)">1 linha = 1 episódio</text>
+  <text x="620" y="297" text-anchor="middle" font-size="11" fill="var(--accent)">(o contrato entre os dois)</text>
+
+  <line x1="695" y1="270" x2="744" y2="270" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrA)"/>
+  <text x="720" y="260" text-anchor="middle" font-size="11" fill="var(--accent)">lê</text>
+
+  <!-- ===== Bancada (eval) ===== -->
+  <rect x="750" y="60" width="230" height="392" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+  <text x="865" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">BANCADA (eval)</text>
+
+  <rect x="775" y="112" width="180" height="50" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="865" y="133" text-anchor="middle" font-size="12.5" font-weight="600" fill="currentColor">labels.yaml</text>
+  <text x="865" y="150" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.7">gabarito humano</text>
+
+  <line x1="865" y1="162" x2="865" y2="204" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="874" y="188" text-anchor="start" font-size="11" fill="currentColor" opacity="0.8">compara</text>
+
+  <rect x="775" y="208" width="180" height="112" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="865" y="230" text-anchor="middle" font-size="12.5" font-weight="600" fill="currentColor">4 camadas</text>
+  <text x="865" y="250" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.8">L1 trajetória · L2 argumentos</text>
+  <text x="865" y="266" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.8">L3 evidência · L4 decisão</text>
+  <text x="865" y="288" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.6">(+ L5 juiz LLM, opcional)</text>
+  <text x="865" y="308" text-anchor="middle" font-size="11.5" font-weight="600" fill="currentColor">passed = as 4 ok</text>
+
+  <line x1="865" y1="320" x2="865" y2="356" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="775" y="360" width="180" height="72" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="865" y="382" text-anchor="middle" font-size="12.5" font-weight="600" fill="currentColor">relatorio.md + baseline.json</text>
+  <text x="865" y="400" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.8">pass@1 · pass^k · ECE</text>
+  <text x="865" y="416" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.8">gate de regressão (caso a caso)</text>
+
+  <!-- ===== ciclo de melhoria (feedback) ===== -->
+  <path d="M 865 452 L 865 496 L 330 496 L 330 456" fill="none" stroke="currentColor" stroke-width="1.5"
+        stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <text x="598" y="488" text-anchor="middle" font-size="11.5" fill="currentColor" opacity="0.85">ciclo: regressão detectada → ajusta prompt/skills → roda de novo</text>
+</svg>
+<figcaption>
+A arquitetura em uma frase: o <strong>Plantonista</strong> resolve o ticket (LLM escolhe a tool,
+o gate autoriza em código, a API responde no envelope) e grava tudo no
+<strong>traces.jsonl</strong>; a <strong>Bancada</strong> nunca toca no agente — só lê o trace,
+corrige em 4 camadas contra o gabarito e devolve as métricas que guiam o próximo ajuste de prompt.
+</figcaption>
+</figure>
+</body>
+</html>

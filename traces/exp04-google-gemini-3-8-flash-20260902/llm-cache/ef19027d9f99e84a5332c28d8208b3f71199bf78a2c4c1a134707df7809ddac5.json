@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "reprocess_analysis", "arguments": {"analysis_id": "an_9906", "justification": "Troca de rolamento concluída pelo mecânico; reprocessamento solicitado para atualizar o status da análise de falha de rolamento em relação à nova condição do ativo."}}], "content": null}

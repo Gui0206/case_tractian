@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "reprocess_analysis", "arguments": {"analysis_id": "an_9906", "justification": "Troca física do rolamento realizada e status stale da análise após invalidação do baseline."}}], "content": null}

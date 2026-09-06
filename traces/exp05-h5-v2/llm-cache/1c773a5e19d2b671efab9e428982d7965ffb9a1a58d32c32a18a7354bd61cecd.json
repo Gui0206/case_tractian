@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "request_specialist", "arguments": {"analysis_id": "an_9902", "justification": "Usuária solicitou revisão de especialista para an_9902 (defeito em rolamento/BPFO). Espectro retornou inconclusivo e modelo está delayed, impossibilitando confirmação autônoma."}}], "content": null, "prompt_tokens": 5368, "completion_tokens": 76, "latency_s": 2.586}

@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "final_answer", "arguments": {"_malformed": "{\"decision\": \"orientar\""}}], "content": "Investigação concluída. Vou encerrar orientando.", "prompt_tokens": 9968, "completion_tokens": 1536, "latency_s": 24.048}

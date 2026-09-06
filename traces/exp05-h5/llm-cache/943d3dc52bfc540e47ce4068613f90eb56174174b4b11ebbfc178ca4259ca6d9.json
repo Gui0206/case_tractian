@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_data_quality", "arguments": {"asset_id": "asset_G501"}}, {"name": "get_baseline", "arguments": {"asset_id": "asset_G501"}}], "content": null, "prompt_tokens": 3588, "completion_tokens": 221, "latency_s": 2.834}

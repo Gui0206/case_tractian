@@ -1,0 +1,1 @@
+{"tool_calls": [], "content": "```json\n{\n  \"verdicts\": [\n    {\"item\": \"sana_duvida\", \"pass\": true, \"base\": \"Bruno, você está meio certo — mas não totalmente. Sobre o desbalanceamento (an_9903): desconfie dele.\"},\n", "prompt_tokens": 1236, "completion_tokens": 1532, "latency_s": 8.944}

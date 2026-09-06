@@ -1,0 +1,24 @@
+# Preços por modelo, em USD por 1 MILHÃO de tokens (prompt, completion).
+#
+# Fonte: listagem pública de modelos do OpenRouter em 05/09/2026 (o campo
+# `pricing` da API vem por token; aqui está ×1e6). Preços mudam — CONFIRA em
+# https://openrouter.ai/models antes de citar um custo em documento.
+# Modelo ausente daqui → custo aparece como "—" no comparativo (tokens seguem exatos).
+
+anthropic/claude-opus-5:              {prompt: 5.00,  completion: 25.00}
+anthropic/claude-fable-5.1:           {prompt: 10.00, completion: 50.00}
+openai/gpt-6-astra-20260903:          {prompt: 10.00, completion: 50.00}
+openai/gpt-6-astra-pro-20260903:      {prompt: 10.00, completion: 50.00}
+google/gemini-3.8-flash-20260902:     {prompt: 0.75,  completion: 3.75}
+google/gemini-3.7-flash-20260813:     {prompt: 0.75,  completion: 3.75}
+deepseek/deepseek-v4-pro-20260813:    {prompt: 1.12,  completion: 3.36}
+deepseek/deepseek-v4-flash-0731:      {prompt: 0.065, completion: 0.18}
+qwen/qwen3.8-max-20260902:            {prompt: 2.00,  completion: 6.00}
+qwen/qwen3.8-flash-20260826:          {prompt: 0.15,  completion: 0.47}
+z-ai/glm-5.3-20260816:                {prompt: 1.40,  completion: 4.40}
+z-ai/glm-5.3-flash-20260826:          {prompt: 0.075, completion: 0.25}
+meta/muse-spark-1.3-20260902:         {prompt: 1.25,  completion: 4.25}
+# modelos :free custam zero por definição
+nvidia/nemotron-3-super-120b-a12b:free:  {prompt: 0, completion: 0}
+openai/gpt-oss-20b:free:                 {prompt: 0, completion: 0}
+nvidia/nemotron-3-ultra-550b-a55b:free:  {prompt: 0, completion: 0}

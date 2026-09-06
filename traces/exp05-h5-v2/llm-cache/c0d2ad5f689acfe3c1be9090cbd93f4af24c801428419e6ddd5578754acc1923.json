@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "search_knowledge", "arguments": {"q": "falha eletrica 2x frequencia linha"}}], "content": null, "prompt_tokens": 5203, "completion_tokens": 25, "latency_s": 1.868}

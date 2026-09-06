@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_spectrum", "arguments": {"asset_id": "asset_C710"}}, {"name": "search_knowledge", "arguments": {"q": "insight pendente processamento atrasado reprocessar análise"}}], "content": "O espectro veio `unavailable` — vou tentar novamente e buscar o procedimento para insight pendente.\n\n"}

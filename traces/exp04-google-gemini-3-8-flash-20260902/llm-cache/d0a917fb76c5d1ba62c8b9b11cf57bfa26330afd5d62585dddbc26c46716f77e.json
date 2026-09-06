@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "escalate_case", "arguments": {"justification": "Ativo crítico quebrou em campo (redutor parado/quebrado), sensor offline, completude de dados de 18% e modelo com processamento atrasado. Caso requer intervenção física e atendimento especializado."}}], "content": null}

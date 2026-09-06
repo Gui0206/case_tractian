@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "escalate_case", "arguments": {"justification": "Sensor do ponto pt_V301_de em estado degradado com SNR e completude abaixo dos requisitos operacionais, exigindo intervenção e inspeção física em campo."}}], "content": null, "prompt_tokens": 4641, "completion_tokens": 54, "latency_s": 2.411}

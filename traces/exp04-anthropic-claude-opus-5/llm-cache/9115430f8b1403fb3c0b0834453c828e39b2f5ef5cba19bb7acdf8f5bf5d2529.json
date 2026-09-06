@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_rms", "arguments": {"asset_id": "asset_V301"}}, {"name": "search_knowledge", "arguments": {"q": "qualidade de sinal baixa SNR confiabilidade insight sensor degradado"}}], "content": "The data is below the model's minimum requirements. Let me check RMS trend and platform guidance on degraded signal quality."}

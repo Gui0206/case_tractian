@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_user_context", "arguments": {}}, {"name": "get_asset", "arguments": {"asset_id": "asset_C710"}}], "content": "Vou investigar o caso do compressor seguindo o roteiro completo. Começando pelo contexto do usuário e cadastro do ativo.\n\n", "prompt_tokens": 4210, "completion_tokens": 185, "latency_s": 4.623}

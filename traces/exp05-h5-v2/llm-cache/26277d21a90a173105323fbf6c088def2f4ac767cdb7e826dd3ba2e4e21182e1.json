@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "search_knowledge", "arguments": {"q": "reprocessar analise baseline invalidado"}}], "content": null, "prompt_tokens": 6337, "completion_tokens": 23, "latency_s": 1.819}

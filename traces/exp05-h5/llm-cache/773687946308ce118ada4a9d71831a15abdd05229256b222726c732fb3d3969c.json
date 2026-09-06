@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "escalate_case", "arguments": {"justification": "Ativo crítico (asset_G501) com sensor offline (pt_G501_de), dados defasados (completude 18%, staleness=true) e sem leituras disponíveis remotamente, exigindo intervenção presencial em campo solicitada pelo coordenador."}}], "content": null, "prompt_tokens": 3867, "completion_tokens": 80, "latency_s": 2.145}

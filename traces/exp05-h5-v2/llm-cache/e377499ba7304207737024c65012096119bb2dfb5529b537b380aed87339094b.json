@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "list_analyses", "arguments": {"asset_id": "asset_V301"}}, {"name": "search_knowledge", "arguments": {"q": "limiar de alarme baseline rms tabela fixa"}}], "content": null, "prompt_tokens": 4694, "completion_tokens": 47, "latency_s": 2.534}

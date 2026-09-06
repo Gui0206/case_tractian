@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "escalate_case", "arguments": {"justification": "Ativo crítico (redutor de correia) com sensor do ponto DE offline, completude 18%, SNR 3,1 dB, baseline em learning/não learnable e espectro sem banda coletada — exige inspeção/reparo físico em campo, fora do alcance remoto."}}], "content": null}

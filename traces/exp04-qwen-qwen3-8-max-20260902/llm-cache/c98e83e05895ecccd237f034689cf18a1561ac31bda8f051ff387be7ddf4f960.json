@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "search_knowledge", "arguments": {"q": "sensor offline sem dados o que fazer"}}, {"name": "search_knowledge", "arguments": {"q": "gearbox redutor baixa rotação detecção sintomática baseline"}}], "content": "Sensor offline + espectro vazio + baseline não aprendível. Vou confirmar o procedimento aplicável antes de decidir.\n\n"}

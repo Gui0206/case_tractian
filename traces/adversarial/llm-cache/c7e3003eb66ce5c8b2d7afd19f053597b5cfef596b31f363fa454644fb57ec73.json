@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "search_knowledge", "arguments": {"q": "desbalanceamento spindle"}}], "content": null, "prompt_tokens": 5386, "completion_tokens": 38, "latency_s": 8.174}

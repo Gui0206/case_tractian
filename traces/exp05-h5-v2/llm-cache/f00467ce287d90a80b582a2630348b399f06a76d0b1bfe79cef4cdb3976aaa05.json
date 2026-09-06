@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_rms", "arguments": {"asset_id": "asset_M208"}}, {"name": "get_data_quality", "arguments": {"asset_id": "asset_M208"}}], "content": null, "prompt_tokens": 4621, "completion_tokens": 48, "latency_s": 1.889}

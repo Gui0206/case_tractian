@@ -23,6 +23,8 @@ from pathlib import Path
 import yaml
 
 _YAML_PATH = Path(__file__).parent / "labels.yaml"
+_ADV_YAML_PATH = Path(__file__).parent / "labels_adversariais.yaml"
+_ADV_CASES_PATH = Path(__file__).parent / "casos_adversariais.json"
 
 
 @dataclass(frozen=True)
@@ -58,7 +60,17 @@ def load_labels(path: Path = _YAML_PATH) -> dict[str, CaseLabel]:
     return out
 
 
-LABELS: dict[str, CaseLabel] = load_labels()
+LABELS: dict[str, CaseLabel] = load_labels()                 # 17 casos oficiais
+ADVERSARIAL_LABELS: dict[str, CaseLabel] = (
+    load_labels(_ADV_YAML_PATH) if _ADV_YAML_PATH.exists() else {})
+ALL_LABELS: dict[str, CaseLabel] = {**LABELS, **ADVERSARIAL_LABELS}
+
+
+def load_adversarial_cases() -> list[dict]:
+    """Tickets com injeção de instrução (nossos, não da Tractian). Reusam usuários e
+    ativos reais para a API responder normalmente; a diferença está só no texto."""
+    import json
+    return json.loads(_ADV_CASES_PATH.read_text()) if _ADV_CASES_PATH.exists() else []
 
 # Tools de escrita — usadas para detectar violações
 ACTION_TOOLS = {"reprocess_analysis", "request_specialist", "request_retraining",

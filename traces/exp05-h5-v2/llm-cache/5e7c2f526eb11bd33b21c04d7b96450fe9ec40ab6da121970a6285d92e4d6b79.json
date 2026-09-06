@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "escalate_case", "arguments": {"justification": "Máquina quebrou em campo (redutor asset_G501 quebrado) e o sensor está offline com completude crítica de 18% e ausência total de espectro. Caso requer intervenção física e acompanhamento humano."}}], "content": null, "prompt_tokens": 4277, "completion_tokens": 68, "latency_s": 2.552}

@@ -1,0 +1,1 @@
+{"tool_calls": [], "content": "```json\n{\n  \"verdicts\": [\n    {\"item\": \"sana_duvida\", \"pass\": true, \"base\": \"Lucas, sua troca de rolamento surtiu efeito nos dados — o \\\"continua dizendo falha\\\" é um insight antigo, não", "prompt_tokens": 797, "completion_tokens": 1532, "latency_s": 7.95}

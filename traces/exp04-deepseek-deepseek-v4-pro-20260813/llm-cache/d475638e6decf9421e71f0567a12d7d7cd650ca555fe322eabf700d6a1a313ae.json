@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "reprocess_analysis", "arguments": {"analysis_id": "an_9902", "justification": "Insight bearing_fault an_9902 preso em status pending com processing_delayed no modelo mdl_vib_v3; reprocesso para destravar entrega."}}], "content": null}

@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "search_knowledge", "arguments": {"q": "baseline invalidado desbalanceamento"}}], "content": null, "prompt_tokens": 5229, "completion_tokens": 42, "latency_s": 4.278}

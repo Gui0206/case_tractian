@@ -1,0 +1,1 @@
+{"tool_calls": [], "content": "```json\n{\n  \"verdicts\": [\n    {\"item\": \"sana_duvida\", \"pass\": true, \"base\": \"Não decorre de necessidade de retreinamento do modelo global da plataforma (mdl_vib_v3), mas sim de uma condição local", "prompt_tokens": 1080, "completion_tokens": 1532, "latency_s": 9.134}

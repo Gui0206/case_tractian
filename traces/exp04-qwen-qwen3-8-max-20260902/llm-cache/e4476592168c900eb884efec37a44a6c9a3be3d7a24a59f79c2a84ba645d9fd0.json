@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "search_knowledge", "arguments": {"q": "sensor offline procedimento coleta de dados"}}, {"name": "list_analyses", "arguments": {"asset_id": "asset_G501", "status": "pending"}}], "content": null}

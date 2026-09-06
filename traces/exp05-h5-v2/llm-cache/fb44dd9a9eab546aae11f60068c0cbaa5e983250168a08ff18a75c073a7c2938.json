@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "escalate_case", "arguments": {"justification": "Ativo asset_G501 com sensor pt_G501_de offline, completude de dados de 18%, SNR de 3.1 dB e indisponibilidade de leituras RMS/espectro completo, exigindo intervenção física em campo solicitada pelo coordenador."}}], "content": null, "prompt_tokens": 4083, "completion_tokens": 80, "latency_s": 2.018}

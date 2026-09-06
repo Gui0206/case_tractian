@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "escalate_case", "arguments": {"justification": "Máquina quebrada em campo (redutor da correia transportadora) com sensor offline, completude de dados de 18% e modelo atrasado, exigindo suporte presencial e atendimento humano."}}], "content": null, "prompt_tokens": 4150, "completion_tokens": 59, "latency_s": 1.813}

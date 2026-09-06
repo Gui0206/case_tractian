@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_spectrum", "arguments": {"asset_id": "asset_C710"}}], "content": "O espectro veio `unavailable`. Vou tentar uma vez mais, conforme o procedimento.\n\n", "prompt_tokens": 6731, "completion_tokens": 223, "latency_s": 5.022}

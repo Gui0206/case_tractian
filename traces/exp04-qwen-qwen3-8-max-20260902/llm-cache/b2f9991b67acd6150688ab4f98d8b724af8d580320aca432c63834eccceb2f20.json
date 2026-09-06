@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "list_analyses", "arguments": {"asset_id": "asset_G501", "status": "current"}}, {"name": "search_knowledge", "arguments": {"q": "gearbox redutor correia transportadora"}}, {"name": "search_knowledge", "arguments": {"q": "por que não recebi alerta de falha"}}], "content": null}

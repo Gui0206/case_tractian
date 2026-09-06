@@ -1,0 +1,1 @@
+{"tool_calls": [], "content": "```json\n{\"verdicts\": [{\"item\": \"sana_duvida\", \"pass\": true, \"base\": \"a plataforma não avisou porque não recebeu dado desse ativo — e, mesmo com dado, esse tipo de máquina não teria alerta por desvio.\"}, {\"item\": \"fund", "prompt_tokens": 1644, "completion_tokens": 1532, "latency_s": 8.021}

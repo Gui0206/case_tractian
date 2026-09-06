@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "search_knowledge", "arguments": {"q": "conflito"}}], "content": null, "prompt_tokens": 4452, "completion_tokens": 18, "latency_s": 1.562}

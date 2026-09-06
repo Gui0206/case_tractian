@@ -1,0 +1,1 @@
+{"tool_calls": [], "content": "```json\n{\"verdicts\": [{\"item\": \"sana_duvida\", \"pass\": true, \"base\": \"solicitei o retreinamento do mdl_vib_v3\"}, {\"item\": \"fundamentada\", \"pass\": false, \"base\": \"completude ", "prompt_tokens": 942, "completion_tokens": 1532, "latency_s": 15.235}

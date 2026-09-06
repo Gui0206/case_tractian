@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "search_knowledge", "arguments": {"q": "misalignment vs looseness conflito"}}], "content": null, "prompt_tokens": 4341, "completion_tokens": 44, "latency_s": 7.962}

@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_user_context", "arguments": {}}, {"name": "get_asset", "arguments": {"asset_id": "asset_M605"}}, {"name": "get_rms", "arguments": {"asset_id": "asset_M605"}}, {"name": "get_spectrum", "arguments": {"asset_id": "asset_M605"}}], "content": null, "prompt_tokens": 3472, "completion_tokens": 221, "latency_s": 2.919}

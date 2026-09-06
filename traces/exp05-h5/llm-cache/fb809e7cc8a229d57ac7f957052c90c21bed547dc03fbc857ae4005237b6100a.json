@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "search_knowledge", "arguments": {"q": "looseness desalinhamento conflito"}}], "content": null, "prompt_tokens": 4470, "completion_tokens": 23, "latency_s": 1.853}

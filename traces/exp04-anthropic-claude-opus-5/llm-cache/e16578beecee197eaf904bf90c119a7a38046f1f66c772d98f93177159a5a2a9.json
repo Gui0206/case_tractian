@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_user_context", "arguments": {}}, {"name": "get_asset", "arguments": {"asset_id": "asset_C710"}}], "content": "I'll start by pulling the user context and the asset details."}

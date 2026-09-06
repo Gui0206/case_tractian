@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "escalate_case", "arguments": {"justification": "O redutor quebrou em campo, o sensor está offline, a completude dos dados é de apenas 18% e o ativo não possui baseline estabelecido. Demanda intervenção física em campo."}}], "content": null}

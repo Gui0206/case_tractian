@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "list_analyses", "arguments": {"asset_id": "asset_G501"}}, {"name": "get_data_quality", "arguments": {"asset_id": "asset_G501"}}, {"name": "get_baseline", "arguments": {"asset_id": "asset_G501"}}, {"name": "get_rms", "arguments": {"asset_id": "asset_G501"}}], "content": null, "prompt_tokens": 6740, "completion_tokens": 251, "latency_s": 4.199}

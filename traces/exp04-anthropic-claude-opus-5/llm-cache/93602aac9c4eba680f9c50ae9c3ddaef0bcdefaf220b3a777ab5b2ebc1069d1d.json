@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_rms", "arguments": {"asset_id": "asset_M101"}}], "content": null, "prompt_tokens": 8666, "completion_tokens": 137, "latency_s": 5.47}

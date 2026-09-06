@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_asset", "arguments": {"asset_id": "asset_M101"}}, {"name": "list_analyses", "arguments": {"asset_id": "asset_M101"}}], "content": null}

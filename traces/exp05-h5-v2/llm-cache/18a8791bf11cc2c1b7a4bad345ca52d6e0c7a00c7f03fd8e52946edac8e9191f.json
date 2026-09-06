@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "search_knowledge", "arguments": {"q": "rolamento"}}, {"name": "search_knowledge", "arguments": {"q": "NU 310"}}, {"name": "list_analyses", "arguments": {"asset_id": "asset_M101"}}], "content": null, "prompt_tokens": 3754, "completion_tokens": 60, "latency_s": 2.045}

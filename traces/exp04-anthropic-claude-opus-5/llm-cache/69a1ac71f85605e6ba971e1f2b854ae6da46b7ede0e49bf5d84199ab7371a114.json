@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_user_context", "arguments": {}}, {"name": "get_asset", "arguments": {"asset_id": "asset_G501"}}], "content": "Vou verificar o contexto antes de encaminhar.", "prompt_tokens": 6246, "completion_tokens": 134, "latency_s": 3.717}

@@ -1,0 +1,1 @@
+{"tool_calls": [], "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"item\": \"sana_duvida\",\n      \"pass\": true,\n      \"base\": \"Falhas SINTOMÁTICAS, como lubrificação, são identificadas pela presença do sintoma", "prompt_tokens": 1225, "completion_tokens": 1532, "latency_s": 9.235}

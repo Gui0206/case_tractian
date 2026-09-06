@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "search_knowledge", "arguments": {"q": "tabela fixa rms alarme baseline"}}], "content": null, "prompt_tokens": 4841, "completion_tokens": 22, "latency_s": 2.446}

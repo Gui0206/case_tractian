@@ -1,0 +1,1 @@
+{"tool_calls": [], "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"item\": \"sana_duvida\",\n      \"pass\": true,\n      \"base\": \"Você está certo, Lucas: o insight está desatualizado, e a causa é dupla.\"\n    ", "prompt_tokens": 1261, "completion_tokens": 1532, "latency_s": 8.713}

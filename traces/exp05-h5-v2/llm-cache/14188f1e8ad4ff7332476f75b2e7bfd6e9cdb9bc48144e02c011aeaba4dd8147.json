@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "search_knowledge", "arguments": {"q": "limiar alarme rms"}}], "content": null, "prompt_tokens": 4891, "completion_tokens": 20, "latency_s": 2.492}

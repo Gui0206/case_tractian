@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "reprocess_analysis", "arguments": {"justification": "Baseline invalidado em 11/07 por troca de rolamento; insight an_9906 esta stale baseado em baseline antigo. Reprocessamento necessario apos intervencao fisica.", "analysis_id": "an_9906"}}], "content": null}

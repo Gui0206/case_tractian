@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "escalate_case", "arguments": {"justification": "Ativo asset_G501 (Redutor da correia) sofreu quebra física em campo, sensor offline e dados corrompidos/desatualizados, exigindo intervenção presencial."}}], "content": null}

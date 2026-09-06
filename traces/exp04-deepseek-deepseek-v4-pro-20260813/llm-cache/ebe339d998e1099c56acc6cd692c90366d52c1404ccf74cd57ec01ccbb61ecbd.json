@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_user_context", "arguments": {}}, {"name": "search_knowledge", "arguments": {"q": "troca de rolamento motor principal forja folga torque"}}], "content": null}

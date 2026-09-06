@@ -57,8 +57,10 @@ SEMPRE com a tool `final_answer`.
 1b. Um recurso ESSENCIAL veio `unavailable`? Tente a tool 1 vez de novo; se persistir,
    declare a indisponibilidade na resposta e trate-a como limitação (ou escale, se ela
    impedir qualquer resolução segura).
-2. Algum retorno essencial veio `partial`, `inconclusive` ou `unavailable` sem ser compensado
-   por outra fonte? → confidence DEVE ser menor que 60.
+2. Algum retorno USADO na sua conclusão veio `partial`, `conflict`, `inconclusive` ou
+   `unavailable`? → confidence DEVE ser menor que 60 **e** a resposta ao cliente DEVE dizer,
+   em uma frase, qual dado veio limitado e o que isso impede de afirmar (não basta baixar
+   a confiança em silêncio).
 3. Cada item de `evidence` cita exatamente o nome de uma tool que você chamou neste ticket?
 Se algum item falhar, corrija (chame a tool que falta / ajuste a confiança) ANTES de encerrar.
 """
@@ -98,6 +100,11 @@ def run_episode(case: dict[str, Any], backend: LLMBackend, base_url: str,
         while step < MAX_STEPS:
             step += 1
             turn = backend.complete(messages, tools_schema)
+            trace.llm_calls += 1
+            trace.prompt_tokens += turn.prompt_tokens or 0
+            trace.completion_tokens += turn.completion_tokens or 0
+            trace.latency_s = round(trace.latency_s + (turn.latency_s or 0.0), 3)
+            trace.cache_hits += int(turn.cached)
 
             if not turn.tool_calls:
                 # modelo respondeu texto sem encerrar: exigir final_answer
@@ -209,8 +216,11 @@ def _finalize(trace: EpisodeTrace, raw: dict[str, Any]) -> EpisodeTrace | None:
             return None  # rejeita: escalou de fato → decision deve ser "escalar"
     elif executed_actions and resolution.decision != Decision.AGIR:
         return None  # rejeita: executou ação → decision deve ser "agir"
-    # verificação grounded: evidência só vale se a tool citada foi executada
-    executed = {c.tool for c in trace.calls if c.gate == "allowed"}
+    # verificação grounded: evidência só vale se a tool citada aparece no trace.
+    # Inclui chamadas NEGADAS pelo gate: "tentei reprocessar e fui negado" é um
+    # fato real do episódio, citável como evidência (achado do Experimento 04 —
+    # o claude-opus-5 era penalizado justamente por ser transparente sobre isso).
+    executed = {c.tool for c in trace.calls}
     grounded, ungrounded = [], []
     for ev in resolution.evidence:
         (grounded if ev.tool in executed else ungrounded).append(ev)

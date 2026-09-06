@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_model", "arguments": {"model_id": "mdl_vib_v3"}}, {"name": "search_knowledge", "arguments": {"q": "falha eletrica 2x frequencia de linha"}}], "content": null, "prompt_tokens": 5184, "completion_tokens": 50, "latency_s": 1.948}

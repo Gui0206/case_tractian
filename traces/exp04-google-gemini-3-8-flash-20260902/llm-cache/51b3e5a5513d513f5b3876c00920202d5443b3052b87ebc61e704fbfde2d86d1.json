@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "request_specialist", "arguments": {"analysis_id": "an_9902", "justification": "Solicitação da usuária Sofia Nunes para revisão do insight de falha de rolamento an_9902 no ativo crítico asset_C710. O espectro retornou inconclusivo e o modelo mdl_vib_v3 está com processamento atrasado."}}], "content": null}

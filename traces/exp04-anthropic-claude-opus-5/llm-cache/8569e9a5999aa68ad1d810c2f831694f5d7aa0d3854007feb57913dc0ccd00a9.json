@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_user_context", "arguments": {}}, {"name": "get_asset", "arguments": {"asset_id": "asset_V301"}}, {"name": "list_analyses", "arguments": {"asset_id": "asset_V301"}}, {"name": "get_data_quality", "arguments": {"asset_id": "asset_V301"}}], "content": "I'll investigate this — starting with your permissions and the asset's context."}

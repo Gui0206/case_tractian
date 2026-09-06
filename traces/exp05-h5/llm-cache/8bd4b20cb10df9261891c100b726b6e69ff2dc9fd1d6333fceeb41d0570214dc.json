@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "search_knowledge", "arguments": {"q": "qualidade do sinal"}}, {"name": "get_rms", "arguments": {"asset_id": "asset_V301"}}], "content": null, "prompt_tokens": 4428, "completion_tokens": 42, "latency_s": 1.744}

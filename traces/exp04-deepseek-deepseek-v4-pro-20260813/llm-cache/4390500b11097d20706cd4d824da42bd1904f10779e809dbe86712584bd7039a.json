@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "reprocess_analysis", "arguments": {"analysis_id": "an_9906", "justification": "Análise an_9906 está stale; após a troca do rolamento, o espectro de 2026-07-14 mostra BPFO em 0,5 mm/s (igual à referência). Reprocessar para atualizar o insight com os dados atuais."}}], "content": null}

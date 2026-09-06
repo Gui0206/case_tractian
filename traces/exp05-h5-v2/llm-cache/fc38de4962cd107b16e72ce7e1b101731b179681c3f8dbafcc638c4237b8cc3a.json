@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "reprocess_analysis", "arguments": {"justification": "Análise an_9902 em estado pending com modelo em atraso processing_delayed e RMS acima do limiar de 2.6 mm/s.", "analysis_id": "an_9902"}}], "content": null, "prompt_tokens": 5394, "completion_tokens": 64, "latency_s": 2.263}

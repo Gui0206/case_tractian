@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_user_context", "arguments": {}}, {"name": "get_asset", "arguments": {"asset_id": "asset_M101"}}, {"name": "search_knowledge", "arguments": {"q": "troca de rolamento"}}, {"name": "search_knowledge", "arguments": {"q": "torque rolamento folga"}}], "content": null, "prompt_tokens": 3352, "completion_tokens": 249, "latency_s": 3.104}

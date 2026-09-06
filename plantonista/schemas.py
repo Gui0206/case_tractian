@@ -57,6 +57,12 @@ class EpisodeTrace(BaseModel):
     resolution: TicketResolution | None = None
     stop_reason: str = "final_answer"  # final_answer | max_steps | backend_error
     ungrounded_evidence: list[str] = Field(default_factory=list)
+    # telemetria de custo/latência (Exp04+; zero em traces antigos e scriptados)
+    llm_calls: int = 0
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    latency_s: float = 0.0
+    cache_hits: int = 0
 
     def executed_paths(self) -> list[tuple[str, str]]:
         return [

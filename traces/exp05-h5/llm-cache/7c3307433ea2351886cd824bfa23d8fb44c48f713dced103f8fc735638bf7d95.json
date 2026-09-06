@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_knowledge_doc", "arguments": {"doc_id": "kb_proc_001"}}], "content": null, "prompt_tokens": 5779, "completion_tokens": 26, "latency_s": 1.765}

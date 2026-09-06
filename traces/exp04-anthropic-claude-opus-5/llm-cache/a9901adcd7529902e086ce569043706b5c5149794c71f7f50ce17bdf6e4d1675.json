@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "search_knowledge", "arguments": {"q": "baseline invalidado após manutenção reprocesso insight desbalanceamento"}}, {"name": "get_asset", "arguments": {"asset_id": "asset_S420"}}], "content": null}

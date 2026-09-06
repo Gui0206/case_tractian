@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_asset", "arguments": {"asset_id": "asset_M102"}}, {"name": "get_model", "arguments": {"model_id": "mdl_vib_v3"}}, {"name": "get_baseline", "arguments": {"asset_id": "asset_M102"}}], "content": "O cadastro do ativo veio indisponível — vou tentar novamente e consultar o modelo e o baseline."}

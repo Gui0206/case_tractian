@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_user_context", "arguments": {}}, {"name": "get_asset", "arguments": {"asset_id": "asset_M101"}}, {"name": "search_knowledge", "arguments": {"q": "procedimento troca de rolamento torque folga"}}], "content": "Vou verificar seu perfil, o ativo e a base de conhecimento.", "prompt_tokens": 6250, "completion_tokens": 245, "latency_s": 4.809}

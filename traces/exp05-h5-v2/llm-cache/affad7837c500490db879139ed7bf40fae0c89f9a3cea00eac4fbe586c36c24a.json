@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "search_knowledge", "arguments": {"q": "desbalanceamento"}}], "content": null, "prompt_tokens": 4724, "completion_tokens": 18, "latency_s": 1.694}

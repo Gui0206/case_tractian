@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "update_asset_config", "arguments": {"asset_id": "asset_V301", "justification": "Solicitação da gestora de manutenção Helena Castro para alterar a criticidade do ventilador asset_V301 de alta para média.", "changes": {"criticality": "medium"}}}], "content": null, "prompt_tokens": 3562, "completion_tokens": 68, "latency_s": 4.489}

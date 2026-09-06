@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "request_retraining", "arguments": {"model_id": "mdl_vib_v3", "justification": "Spindle asset_S420 com conflito sistematico entre an_9903 (imbalance sobre baseline invalidado) e an_9904 (looseness por specialist_v1), classe spindle coberta pelo modelo mdl_vib_v3."}}], "content": null, "prompt_tokens": 4332, "completion_tokens": 89, "latency_s": 4.759}

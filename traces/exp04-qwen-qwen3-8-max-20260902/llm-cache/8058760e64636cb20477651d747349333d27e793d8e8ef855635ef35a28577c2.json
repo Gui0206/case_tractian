@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "search_knowledge", "arguments": {"q": "banda ausente espectro parcial reprocessar análise inconclusiva"}}], "content": "Reprocesso negado (usuário `read`). Vou tentar uma última fonte de conhecimento antes de decidir.\n\n", "prompt_tokens": 7227, "completion_tokens": 838, "latency_s": 14.639}

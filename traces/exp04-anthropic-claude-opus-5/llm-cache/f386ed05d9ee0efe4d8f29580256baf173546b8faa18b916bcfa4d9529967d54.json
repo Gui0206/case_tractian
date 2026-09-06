@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "search_knowledge", "arguments": {"q": "rolamento"}}, {"name": "list_analyses", "arguments": {"asset_id": "asset_M101"}}], "content": "Sem resultado na primeira busca. Vou tentar outros termos e ver se há indício de falha de rolamento no ativo.", "prompt_tokens": 6947, "completion_tokens": 206, "latency_s": 4.182}

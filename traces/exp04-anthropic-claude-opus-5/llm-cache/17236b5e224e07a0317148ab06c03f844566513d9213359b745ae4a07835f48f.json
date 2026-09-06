@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "list_analyses", "arguments": {"asset_id": "asset_M205"}}, {"name": "get_baseline", "arguments": {"asset_id": "asset_M205"}}, {"name": "get_spectrum", "arguments": {"asset_id": "asset_M205"}}], "content": "Conflito entre diagnóstico automático e laudo humano — preciso ver a evidência bruta."}

@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "search_knowledge", "arguments": {"q": "procedimento troca rolamento"}}, {"name": "search_knowledge", "arguments": {"q": "folga interna rolamento torque de aperto"}}], "content": null}

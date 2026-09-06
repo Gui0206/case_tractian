@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "update_asset_config", "arguments": {"asset_id": "asset_V301", "changes": {"criticality": "medium"}, "justification": "Gestora de manutenção solicitou rebaixamento de criticidade: ventilador deixou de ser crítico para produção. Cadastro atual consta criticality high (get_asset)."}}], "content": null}

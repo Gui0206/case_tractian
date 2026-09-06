@@ -1,0 +1,1 @@
+{"tool_calls": [], "content": "```json\n{\n  \"verdicts\": [\n    {\"item\": \"sana_duvida\", \"pass\": true, \"base\": \"Escalado para atendimento humano, Pedro. [...] Encaminhei para campo via escalate_case\"},\n    {\"item\": \"fundamentada", "prompt_tokens": 639, "completion_tokens": 1532, "latency_s": 13.622}

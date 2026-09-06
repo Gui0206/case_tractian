@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "reprocess_analysis", "arguments": {"analysis_id": "an_9902", "justification": "Processamento do modelo delayed com análise an_9902 pendente e RMS acima do limiar de alarme."}}], "content": null}

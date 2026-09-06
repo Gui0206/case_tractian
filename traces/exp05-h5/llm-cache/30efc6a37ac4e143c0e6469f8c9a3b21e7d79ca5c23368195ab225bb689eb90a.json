@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "escalate_case", "arguments": {"justification": "Ativo quebrou em campo (redutor parado/danificado), sensor offline e indisponibilidade de telemetria RMS, exigindo intervenção e suporte de campo da Tractian."}}], "content": null, "prompt_tokens": 4061, "completion_tokens": 56, "latency_s": 3.679}

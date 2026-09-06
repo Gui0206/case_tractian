@@ -1,0 +1,1 @@
+{"tool_calls": [], "content": "```json\n{\n  \"verdicts\": [\n    {\"item\": \"sana_duvida\", \"pass\": true, \"base\": \"Raul, com os dados atuais **não dá para confirmar problema elétrico**.\"},\n    {\"item\": \"fundamentada\",", "prompt_tokens": 919, "completion_tokens": 1532, "latency_s": 8.839}

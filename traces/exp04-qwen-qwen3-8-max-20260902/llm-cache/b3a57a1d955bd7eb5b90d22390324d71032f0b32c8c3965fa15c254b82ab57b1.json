@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "search_knowledge", "arguments": {"q": "falha elétrica motor 2x frequência de linha verificação"}}], "content": null, "prompt_tokens": 7695, "completion_tokens": 207, "latency_s": 4.745}

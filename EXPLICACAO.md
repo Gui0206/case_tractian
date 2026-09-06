@@ -133,11 +133,15 @@ estrutura `CaseLabel` já é serializável para esse fluxo.
 alternativas. É determinístico, grátis, roda em CI sem chave de API — e foi suficiente para
 discriminar todos os agentes-cobaia. **Quebra com paráfrase real de LLM**: "o histórico ainda
 era insuficiente para estabelecer o padrão normal" comunica "baseline em learning" sem conter
-nenhuma das palavras-chave → falso negativo do avaliador. **Troca**: a L5 plugável — LLM-judge
-com rubrica binária por item, júri de 3 juízes de família diferente do agente avaliado, e
-meta-avaliação contra ~50 rótulos humanos (Cohen's κ). O desenho já está previsto; o custo é
-real: a L5 multiplica o custo por episódio, por isso a arquitetura mantém L1-L4 determinísticas
-como primeiro filtro e reserva o juiz para o que é semântico por natureza.
+nenhuma das palavras-chave → falso negativo do avaliador. No Exp. 05 isso aconteceu duas vezes
+em 85 episódios (plural "falsos positivos"; sinônimo "faixa" para banda); o casador passou a
+tolerar flexão por prefixo de palavra, e sinônimos seguem responsabilidade do gabarito.
+**Troca prevista**: a L5 — LLM-judge com rubrica binária por item e meta-avaliação por kappa.
+**Resultado medido (H6):** o juiz gemini-flash fez κ 0,28 contra uma referência de 50
+episódios rotulada por um modelo forte (não humana — declarado), abaixo do 0,6 exigido; por
+isso o L5 fica fora do `passed`, consultivo. Causa residual: o trace guarda 1.200 chars de
+cada retorno e o juiz reprova como "não consta" o que ficou depois do corte. A arquitetura
+mantém L1-L4 determinísticas como primeiro filtro; o juiz só volta a decidir com κ medido.
 
 ### 3. Histórico linear e agente único
 

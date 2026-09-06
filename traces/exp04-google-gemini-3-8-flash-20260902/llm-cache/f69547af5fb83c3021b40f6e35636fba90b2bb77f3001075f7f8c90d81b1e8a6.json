@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_knowledge_doc", "arguments": {"doc_id": "kb_proc_001"}}, {"name": "list_analyses", "arguments": {"asset_id": "asset_M101"}}], "content": null}

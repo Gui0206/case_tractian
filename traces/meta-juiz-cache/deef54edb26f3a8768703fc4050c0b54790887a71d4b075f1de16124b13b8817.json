@@ -1,0 +1,1 @@
+{"tool_calls": [], "content": "```json\n{\"verdicts\": [{\"item\": \"sana_duvida\", \"pass\": true, \"base\": \"Sofia, o diagnóstico não sumiu: ele existe, mas estava travado por atraso de processamento do modelo\"}, {\"item\": \"fundamentada\", \"pass\":", "prompt_tokens": 1160, "completion_tokens": 1532, "latency_s": 9.134}

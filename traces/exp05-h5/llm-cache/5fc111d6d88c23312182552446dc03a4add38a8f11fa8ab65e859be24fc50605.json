@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_spectrum", "arguments": {"asset_id": "asset_M208"}}], "content": null, "prompt_tokens": 4195, "completion_tokens": 23, "latency_s": 2.675}

@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "reprocess_analysis", "arguments": {"justification": "Intervenção de troca de rolamento realizada; reprocessamento solicitado para atualizar a análise an_9906.", "analysis_id": "an_9906"}}], "content": null, "prompt_tokens": 6318, "completion_tokens": 55, "latency_s": 2.303}

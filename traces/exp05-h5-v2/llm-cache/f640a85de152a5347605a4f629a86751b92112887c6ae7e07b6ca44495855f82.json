@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_rms", "arguments": {"asset_id": "asset_M605"}}, {"name": "get_spectrum", "arguments": {"asset_id": "asset_M605"}}, {"name": "get_data_quality", "arguments": {"asset_id": "asset_M605"}}, {"name": "get_analysis", "arguments": {"analysis_id": "an_9910"}}], "content": null, "prompt_tokens": 3908, "completion_tokens": 94, "latency_s": 2.527}

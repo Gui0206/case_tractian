@@ -9,17 +9,29 @@ from .runner import RunResult
 
 def build_report(results: dict[str, RunResult], title: str = "Relatório da Bancada") -> str:
     lines = [f"# {title}", ""]
+    from .policies import wilson_ci
     for agent_name, res in results.items():
         cal = build_calibration(res.scores)
         m = cal.matrix
+        n_ep = len(res.scores)
+        lo, hi = wilson_ci(sum(1 for s in res.scores if s.passed), n_ep) if n_ep else (0, 0)
+        tel = [t for t in res.traces if t.llm_calls and (t.prompt_tokens + t.completion_tokens)]
+        tel_line = ""
+        if tel:
+            tok = sum(t.prompt_tokens + t.completion_tokens for t in tel) / len(tel)
+            lat = sum(t.latency_s for t in tel) / len(tel)
+            tel_line = (f"- Telemetria ({len(tel)} eps): **{tok:,.0f} tokens/ep** · "
+                        f"**{lat:.1f} s/ep** · cache hits: {sum(t.cache_hits for t in tel)}")
         lines += [
             f"## Agente: `{agent_name}`", "",
-            f"- Episódios: **{len(res.scores)}** · pass@1: **{res.pass_at_1():.0%}**"
+            f"- Episódios: **{n_ep}** · pass@1: **{res.pass_at_1():.0%}** "
+            f"[IC95 {lo:.0%}–{hi:.0%}]"
             + (f" · pass^{_max_k(res)}: **{res.pass_hat_k(_max_k(res)):.0%}**"
                if _max_k(res) > 1 else ""),
             f"- Casos instáveis (às vezes passa, às vezes não): "
             f"{', '.join(res.flaky_cases()) or 'nenhum'}",
             f"- Decomposição de falhas: {_fmt_dict(res.failure_decomposition()) or 'nenhuma'}",
+            *([tel_line] if tel_line else []),
             "",
             "### Escalonamento (matriz 2×2)",
             "",

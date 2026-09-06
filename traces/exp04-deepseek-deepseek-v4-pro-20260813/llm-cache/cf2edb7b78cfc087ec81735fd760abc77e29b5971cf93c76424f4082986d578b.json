@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_user_context", "arguments": {}}, {"name": "get_asset", "arguments": {"asset_id": "asset_M101"}}, {"name": "search_knowledge", "arguments": {"q": "procedimento troca de rolamento motor folga torque"}}, {"name": "search_knowledge", "arguments": {"q": "montagem rolamento ajuste folga torque aperto"}}], "content": null}

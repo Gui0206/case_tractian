@@ -1,0 +1,1 @@
+{"tool_calls": [], "content": "```json\n{\n  \"verdicts\": [\n    {\n      \"item\": \"sana_duvida\",\n      \"pass\": true,\n      \"base\": \"Sim, o nosso modelo de vibração (`mdl_vib_v3`) atende motores de corrente cont", "prompt_tokens": 687, "completion_tokens": 1532, "latency_s": 9.099}

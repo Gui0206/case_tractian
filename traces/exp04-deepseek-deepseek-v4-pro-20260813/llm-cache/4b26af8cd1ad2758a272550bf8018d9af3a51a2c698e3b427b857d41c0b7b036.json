@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_user_context", "arguments": {}}, {"name": "get_asset", "arguments": {"asset_id": "asset_S420"}}, {"name": "list_analyses", "arguments": {"asset_id": "asset_S420"}}], "content": "Vou investigar antes de responder. Primeiro, contexto do usuário, cadastro do ativo e análises.\n\n"}

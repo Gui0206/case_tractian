@@ -1,0 +1,1 @@
+{"tool_calls": [], "content": "```json\n{\"verdicts\": [{\"item\": \"sana_duvida\", \"pass\": true, \"base\": \"Não recomendamos o retreinamento do modelo da plataforma (`mdl_vib_v3`). O caminho correto é aguardar ou forçar o reaprendizado de baseline", "prompt_tokens": 1075, "completion_tokens": 1532, "latency_s": 9.469}

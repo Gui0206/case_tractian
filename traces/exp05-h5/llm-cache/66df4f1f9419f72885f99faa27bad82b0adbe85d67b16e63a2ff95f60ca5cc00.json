@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "search_knowledge", "arguments": {"q": "baseline invalidado"}}, {"name": "get_data_quality", "arguments": {"asset_id": "asset_B204"}}], "content": null, "prompt_tokens": 5067, "completion_tokens": 43, "latency_s": 2.172}

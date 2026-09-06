@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "search_knowledge", "arguments": {"q": "NU 310"}}, {"name": "search_knowledge", "arguments": {"q": "folga"}}, {"name": "get_knowledge_doc", "arguments": {"doc_id": "kb_proc_001"}}], "content": null, "prompt_tokens": 3800, "completion_tokens": 63, "latency_s": 2.497}

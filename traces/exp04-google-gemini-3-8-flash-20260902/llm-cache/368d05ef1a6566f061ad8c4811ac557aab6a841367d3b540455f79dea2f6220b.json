@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_rms", "arguments": {"asset_id": "asset_V301"}}, {"name": "search_knowledge", "arguments": {"q": "qualidade sinal sensor degradado"}}], "content": null}

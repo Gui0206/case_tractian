@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "update_asset_config", "arguments": {"asset_id": "asset_V301", "changes": {"criticality": "medium"}, "justification": "Helena Castro (maintenance_manager, permissão action_high) solicitou rebaixar a criticidade do asset_V301 de 'high' para 'medium'; o cadastro atual confirma criticality='high'."}}], "content": null}

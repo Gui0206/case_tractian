@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_analysis", "arguments": {"analysis_id": "an_9909"}}], "content": null, "prompt_tokens": 4957, "completion_tokens": 23, "latency_s": 2.0}

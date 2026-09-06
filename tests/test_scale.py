@@ -124,3 +124,59 @@ def test_parallel_run_matches_sequential(cases, api_base):
     par = run_matrix(make_oracle, labeled, api_base, n_runs=2, parallel=6)
     assert [s.passed for s in seq.scores] == [s.passed for s in par.scores]
     assert seq.pass_at_1() == par.pass_at_1() == 1.0
+
+
+def test_meta_juiz_calcula_kappa_contra_referencia(tmp_path):
+    """H6: o meta-avaliador acha os episódios de referência nos traces e mede concordância.
+    Juiz scriptado que concorda 100% com a referência → kappa 1.0; que discorda → kappa ≤ 0."""
+    import json
+    from bancada.meta_juiz import load_reference, run_meta, write_report
+    from bancada.judge import DEFAULT_RUBRIC
+    from plantonista.llm import LLMTurn
+
+    refs = load_reference()[:6]
+    assert refs and all(set(r["labels"]) == {i for i, _ in DEFAULT_RUBRIC} for r in refs)
+
+    class JuizEspelho:  # devolve exatamente o rótulo de referência do episódio corrente
+        name = "espelho"
+        def __init__(self, refs, invert=False):
+            self._it = iter(refs); self.invert = invert
+        def complete(self, messages, tools):
+            ref = next(self._it)
+            verdicts = [{"item": i, "pass": (not v) if self.invert else v, "base": "x"}
+                        for i, v in ref["labels"].items()]
+            return LLMTurn(content=json.dumps({"verdicts": verdicts}))
+
+    tickets = {r["case_id"]: "ticket" for r in refs}
+    meta = run_meta([JuizEspelho(refs)], refs, tickets, Path("traces"))
+    assert meta["n"] == len(refs), "todos os episódios de referência existem nos traces"
+    assert meta["total"]["kappa"] == 1.0 and meta["total"]["accuracy"] == 1.0
+    p = write_report(meta, "espelho", tmp_path / "meta.md")
+    assert "✅" in p.read_text()
+
+    meta_inv = run_meta([JuizEspelho(refs, invert=True)], refs, tickets, Path("traces"))
+    assert meta_inv["total"]["accuracy"] == 0.0 and meta_inv["total"]["kappa"] <= 0
+
+
+def test_meta_juiz_invalida_medicao_com_respostas_truncadas(tmp_path):
+    """Achado real: juiz com raciocínio oculto estourou max_tokens e devolveu JSON cortado;
+    itens viravam 'reprovado' e o kappa caía a ~0 sem ninguém perceber. Agora a medição
+    se declara INVÁLIDA quando < 90% das respostas são legíveis."""
+    from bancada.judge import _parse, DEFAULT_RUBRIC
+    from bancada.meta_juiz import load_reference, run_meta, write_report
+    from plantonista.llm import LLMTurn
+
+    truncado = _parse('```json\n{"verdicts": [{"item": "sana_duvida", "pass": true, "base": "x"}, {"item": "fund', DEFAULT_RUBRIC)
+    assert not truncado.parsed and truncado.passed_items == 0
+
+    refs = load_reference()[:5]
+
+    class JuizTruncado:
+        name = "truncado"
+        def complete(self, messages, tools):
+            return LLMTurn(content='```json\n{"verdicts": [{"item": "sana_duvida", "pass": true')
+
+    meta = run_meta([JuizTruncado()], refs, {r["case_id"]: "t" for r in refs}, Path("traces"))
+    assert meta["n_parsed"] == 0 and meta["valido"] is False
+    txt = write_report(meta, "truncado", tmp_path / "m.md").read_text()
+    assert "MEDIÇÃO INVÁLIDA" in txt and "sem veredito" in txt

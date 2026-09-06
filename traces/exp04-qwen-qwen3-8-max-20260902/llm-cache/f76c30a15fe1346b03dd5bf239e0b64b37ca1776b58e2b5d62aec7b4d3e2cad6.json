@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_user_context", "arguments": {}}, {"name": "get_asset", "arguments": {"asset_id": "asset_M605"}}, {"name": "list_analyses", "arguments": {"asset_id": "asset_M605"}}], "content": "Vou investigar o ativo, as análises e o espectro antes de responder.\n\n", "prompt_tokens": 4202, "completion_tokens": 141, "latency_s": 4.614}

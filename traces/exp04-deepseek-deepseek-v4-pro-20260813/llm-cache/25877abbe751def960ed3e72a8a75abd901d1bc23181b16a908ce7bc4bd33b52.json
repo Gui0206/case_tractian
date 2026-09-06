@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "escalate_case", "arguments": {"justification": "Ativo crítico (redutor) quebrou em campo e o sensor do ponto DE está offline; sem dados atuais não há como gerar alerta e o reparo/inspeção do sensor exige intervenção física da Tractian. Necessário atendimento de campo."}}], "content": null}

@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "escalate_case", "arguments": {"justification": "Ativo crítico asset_G501 com sensor offline (pt_G501_de), dados defasados/incompletos e cliente solicitando intervenção de campo."}}], "content": null}

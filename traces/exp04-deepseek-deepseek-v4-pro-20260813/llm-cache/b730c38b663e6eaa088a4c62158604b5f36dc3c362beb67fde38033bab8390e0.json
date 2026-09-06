@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "escalate_case", "arguments": {"justification": "Redutor crítico (asset_G501) quebrou ontem. Ativo está com sensor offline e a resolução exige intervenção física em campo (máquina quebrada/parada e verificação do sensor), fora do alcance remoto."}}], "content": null}

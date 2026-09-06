@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "search_knowledge", "arguments": {"q": "BPFO rolamento"}}, {"name": "search_knowledge", "arguments": {"q": "frequência de falha rolamento pista externa"}}, {"name": "list_analyses", "arguments": {"asset_id": "asset_B204"}}], "content": null}

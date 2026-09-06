@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_asset", "arguments": {"asset_id": "asset_M102"}}, {"name": "search_knowledge", "arguments": {"q": "motor_dc motor corrente continua"}}], "content": null}

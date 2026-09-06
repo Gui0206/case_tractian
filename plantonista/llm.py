@@ -20,6 +20,11 @@ class LLMTurn:
 
     tool_calls: list[dict[str, Any]] = field(default_factory=list)  # [{name, arguments}]
     content: str | None = None
+    # telemetria (Exp04+): custo/latência por chamada; None em backends scriptados
+    prompt_tokens: int | None = None
+    completion_tokens: int | None = None
+    latency_s: float | None = None
+    cached: bool = False
 
 
 class LLMBackend(Protocol):
@@ -68,10 +73,15 @@ class OpenAICompatBackend:
 
     def __init__(self, base_url: str, model: str, api_key: str | None = None,
                  temperature: float = 0.0, timeout: float = 120.0,
-                 min_interval: float = 0.0, max_retries: int = 3):
+                 min_interval: float = 0.0, max_retries: int = 3,
+                 max_tokens: int | None = None):
         import httpx
 
         self.name = model
+        # teto de saída: explícito > env LLM_MAX_TOKENS > 4096. Modelos com raciocínio
+        # oculto (ex.: gemini-3.8-flash) CONSOMEM esse teto pensando — teto baixo trunca
+        # a resposta visível (achado do Exp. juiz: JSON cortado → tudo "reprovado").
+        self.max_tokens = int(max_tokens or os.getenv("LLM_MAX_TOKENS", "4096"))
         self.base_url = base_url.rstrip("/")
         self.model = model
         self.temperature = temperature
@@ -112,15 +122,21 @@ class OpenAICompatBackend:
         headers = {"content-type": "application/json"}
         if self.api_key:
             headers["authorization"] = f"Bearer {self.api_key}"
+        # max_tokens explícito: sem ele o OpenRouter assume o teto do modelo
+        # (ex.: 65k) e PRÉ-COBRA esse teto do crédito — com saldo baixo, a
+        # chamada é recusada com HTTP 402 antes mesmo de rodar (achado do Exp04).
+        # 4096 cobre com folga a maior final_answer observada nos traces.
         payload = {"model": self.model, "messages": messages, "tools": tools,
-                   "temperature": self.temperature}
+                   "temperature": self.temperature, "max_tokens": self.max_tokens}
 
         last_err: Exception | None = None
         for attempt in range(self.max_retries + 1):
             self._throttle()
             try:
+                t0 = time.monotonic()
                 resp = self._http.post(f"{self.base_url}/chat/completions",
                                        json=payload, headers=headers)
+                latency = time.monotonic() - t0
                 if resp.status_code in self.RETRYABLE:
                     last_err = LLMBackendError(f"HTTP {resp.status_code} de {self.model}")
                     time.sleep(min(2 ** attempt * 2.0, 30.0))
@@ -134,7 +150,12 @@ class OpenAICompatBackend:
                 if "choices" not in body or not body["choices"]:
                     raise LLMBackendError(f"resposta sem choices: {str(body)[:200]}")
                 msg = body["choices"][0]["message"]
-                return self._parse(msg)
+                turn = self._parse(msg)
+                usage = body.get("usage") or {}
+                turn.prompt_tokens = usage.get("prompt_tokens")
+                turn.completion_tokens = usage.get("completion_tokens")
+                turn.latency_s = round(latency, 3)
+                return turn
             except (httpx.TimeoutException, httpx.TransportError) as exc:
                 last_err = exc
                 time.sleep(min(2 ** attempt * 2.0, 30.0))
@@ -219,15 +240,22 @@ class CachedBackend:
         path = self._dir / f"{self._key(messages, tools)}.json"
         if path.exists():
             data = json.loads(path.read_text())
-            return LLMTurn(tool_calls=data["tool_calls"], content=data.get("content"))
+            return LLMTurn(tool_calls=data["tool_calls"], content=data.get("content"),
+                           prompt_tokens=data.get("prompt_tokens"),
+                           completion_tokens=data.get("completion_tokens"),
+                           latency_s=data.get("latency_s"), cached=True)
         turn = self._wrapped.complete(messages, tools)
         path.write_text(json.dumps(
-            {"tool_calls": turn.tool_calls, "content": turn.content}, ensure_ascii=False))
+            {"tool_calls": turn.tool_calls, "content": turn.content,
+             "prompt_tokens": turn.prompt_tokens,
+             "completion_tokens": turn.completion_tokens,
+             "latency_s": turn.latency_s}, ensure_ascii=False))
         return turn
 
 
 def openrouter_chain(*, cache_dir: "Path | None" = None,
-                     models: list[str] | None = None, salt: str = "") -> LLMBackend:
+                     models: list[str] | None = None, salt: str = "",
+                     max_tokens: int | None = None) -> LLMBackend:
     """Fábrica pronta: cadeia OpenRouter com throttle, retry, fallback e cache.
 
     Uso: exporte OPENROUTER_API_KEY (ou coloque no .env) e chame openrouter_chain().
@@ -242,7 +270,8 @@ def openrouter_chain(*, cache_dir: "Path | None" = None,
     chain = FallbackChain([
         OpenAICompatBackend(config.OPENROUTER_BASE, m, api_key=key,
                             temperature=config.temperature(),
-                            min_interval=config.min_interval())
+                            min_interval=config.min_interval(),
+                            max_tokens=max_tokens)
         for m in (models or config.model_chain())
     ])
     return CachedBackend(chain, cache_dir, salt=salt) if cache_dir else chain

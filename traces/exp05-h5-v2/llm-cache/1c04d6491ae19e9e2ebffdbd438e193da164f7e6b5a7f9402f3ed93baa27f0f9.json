@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "reprocess_analysis", "arguments": {"justification": "Modelo mdl_vib_v3 em atraso (processing_delayed); RMS ultrapassou limiar de 2.6 mm/s e análise an_9902 pendente precisa ser recalculada.", "analysis_id": "an_9902"}}], "content": null, "prompt_tokens": 5394, "completion_tokens": 74, "latency_s": 2.207}

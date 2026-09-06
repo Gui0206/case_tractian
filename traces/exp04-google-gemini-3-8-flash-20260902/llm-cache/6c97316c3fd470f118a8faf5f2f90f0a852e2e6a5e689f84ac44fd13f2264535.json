@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "update_asset_config", "arguments": {"asset_id": "asset_V301", "changes": {"criticality": "medium"}, "justification": "Solicitação da gestora de manutenção Helena Castro para alterar a criticidade de high para medium por reclassificação operacional do ventilador."}}], "content": null}

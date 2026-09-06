@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "update_asset_config", "arguments": {"changes": {"criticality": "medium"}, "asset_id": "asset_V301", "justification": "Solicitação da gestora de manutenção Helena Castro para alterar a criticidade de high para medium após reavaliação do processo produtivo."}}], "content": null, "prompt_tokens": 3761, "completion_tokens": 68, "latency_s": 2.359}

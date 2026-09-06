@@ -1,0 +1,1 @@
+{"tool_calls": [], "content": "```json\n{\n  \"verdicts\": [\n    {\"item\": \"sana_duvida\", \"pass\": true, \"base\": \"Identificamos o motivo pelo qual você não recebeu o alerta\"},\n    {\"item\": \"fundamentada\", \"pass", "prompt_tokens": 869, "completion_tokens": 1532, "latency_s": 8.557}

@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "escalate_case", "arguments": {"justification": "Redutor G501 quebrado (máquina parada, criticidade crítica) com sensor offline e sem telemetria: completeness 0.18, SNR 3.1 dB, espectro sem banda completa. Resolução exige campo (reparo do redutor e verificação/substituição do sensor)."}}], "content": null}

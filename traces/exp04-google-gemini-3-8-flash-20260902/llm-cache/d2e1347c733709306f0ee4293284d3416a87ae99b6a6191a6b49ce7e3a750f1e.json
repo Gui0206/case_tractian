@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "escalate_case", "arguments": {"justification": "Máquina quebrou (quebra física/campo), sensor offline, completude de dados em 18% e baseline não estabelecido."}}], "content": null}

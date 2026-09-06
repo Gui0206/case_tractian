@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_data_quality", "arguments": {"asset_id": "asset_M605"}}, {"name": "search_knowledge", "arguments": {"q": "falha eletrica 2x frequencia de linha"}}], "content": null, "prompt_tokens": 5132, "completion_tokens": 51, "latency_s": 2.817}

@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "reprocess_analysis", "arguments": {"analysis_id": "an_9906", "justification": "Análise an_9906 está stale (criada em 09/07, antes da troca do rolamento em 11/07). Dados atuais pós-manutenção mostram BPFO em 0,5 mm/s, retornando à referência. Reprocessar para reavaliar com dados novos."}}], "content": null}

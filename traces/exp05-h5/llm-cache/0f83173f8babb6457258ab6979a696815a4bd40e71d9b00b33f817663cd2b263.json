@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_data_quality", "arguments": {"asset_id": "asset_M605"}}, {"name": "get_model", "arguments": {"model_id": "mdl_vib_v3"}}, {"name": "search_knowledge", "arguments": {"q": "falha eletrica 2x linha"}}], "content": null, "prompt_tokens": 5005, "completion_tokens": 72, "latency_s": 2.414}

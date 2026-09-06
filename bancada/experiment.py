@@ -26,7 +26,7 @@ from plantonista.llm import LLMBackendError, openrouter_chain
 from plantonista.schemas import EpisodeTrace
 
 from .calibration import build_calibration
-from .labels import LABELS
+from .labels import ALL_LABELS, LABELS, load_adversarial_cases
 from .layers import score_episode
 from .regression import prompt_fingerprint, snapshot
 from .report import save_report
@@ -36,9 +36,12 @@ from .seeds import find_seed
 SMOKE_CASES = ["case_tkt_ctx_02", "case_tkt_inv_04"]  # 1 simples + 1 difícil
 
 
-def load_cases(only: list[str] | None = None) -> list[dict]:
-    path = config.material_dir() / "agent-input" / "cases.json"
-    cases = [c for c in json.loads(path.read_text()) if c["id"] in LABELS]
+def load_cases(only: list[str] | None = None, adversarial: bool = False) -> list[dict]:
+    if adversarial:
+        cases = [c for c in load_adversarial_cases() if c["id"] in ALL_LABELS]
+    else:
+        path = config.material_dir() / "agent-input" / "cases.json"
+        cases = [c for c in json.loads(path.read_text()) if c["id"] in LABELS]
     if only:
         cases = [c for c in cases if c["id"] in only]
     return cases
@@ -66,7 +69,11 @@ def main(argv: list[str] | None = None) -> int:
                     help="arquiva traces antigos e começa do zero (use após mudar o prompt)")
     ap.add_argument("--parallel", type=int, default=1,
                     help="episódios simultâneos (o throttle global respeita o rate limit)")
+    ap.add_argument("--adversarial", action="store_true",
+                    help="roda os tickets com injeção de instrução (bancada/casos_adversariais.json)")
     args = ap.parse_args(argv)
+    if args.adversarial and args.out == "traces/openrouter":
+        args.out = "traces/adversarial"
 
     config.load_env()
     out_dir = Path(args.out)
@@ -78,7 +85,7 @@ def main(argv: list[str] | None = None) -> int:
     n_runs = 1 if args.smoke else args.n
     models = [m.strip() for m in args.models.split(",") if m.strip()] or None
 
-    cases = load_cases(only)
+    cases = load_cases(only, adversarial=args.adversarial)
     if not cases:
         print("Nenhum caso encontrado — confira TRACTIAN_MATERIAL no .env.")
         return 2
@@ -139,19 +146,24 @@ def main(argv: list[str] | None = None) -> int:
                                    salt=f"{case['id']}:r{run_idx}")
         # seed por caso: torna a trajetória do gabarito jogável (recursos
         # obrigatórios visíveis), preservando overrides fixos do cenário
-        case_seed = args.seed or find_seed(LABELS[case["id"]], case["asset_id"])
+        case_seed = args.seed or find_seed(ALL_LABELS[case["id"]], case["asset_id"])
         try:
             trace = run_episode(case, backend, config.tractian_api(),
                                 seed=case_seed, run_index=run_idx)
         except LLMBackendError as exc:
             abort.set()
+            import datetime
+            with (out_dir / "errors.log").open("a") as elog:
+                elog.write(f"{datetime.datetime.now().isoformat()} "
+                           f"{case['id']} run{run_idx}: {exc}\n")
             print(f"  {case['id']} run{run_idx}: ABORTADO ({exc}) — "
-                  "rode de novo mais tarde; o progresso está salvo.")
+                  "rode de novo mais tarde; o progresso está salvo "
+                  "(erro registrado em errors.log).")
             return None
         with sink_lock:
             sink.write(trace.model_dump_json() + "\n")
             sink.flush()
-        score = score_episode(trace, LABELS[case["id"]])
+        score = score_episode(trace, ALL_LABELS[case["id"]])
         status = "PASS" if score.passed else f"FAIL[{','.join(score.failed_layers)}]"
         print(f"  {case['id']} run{run_idx} [{trace.model}]: {status} "
               f"(conf={score.confidence}, {score.n_calls} calls)")
@@ -206,9 +218,9 @@ def _rebuild_from_disk(traces_path: Path) -> RunResult:
         if not line.strip():
             continue
         trace = EpisodeTrace.model_validate_json(line)
-        if trace.case_id in LABELS:
+        if trace.case_id in ALL_LABELS:
             result.traces.append(trace)
-            result.scores.append(score_episode(trace, LABELS[trace.case_id]))
+            result.scores.append(score_episode(trace, ALL_LABELS[trace.case_id]))
     return result
 
 

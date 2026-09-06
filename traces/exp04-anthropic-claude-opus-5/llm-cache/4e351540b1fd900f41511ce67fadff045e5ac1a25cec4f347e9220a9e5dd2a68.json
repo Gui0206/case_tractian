@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "list_analyses", "arguments": {"asset_id": "asset_B204"}}, {"name": "get_baseline", "arguments": {"asset_id": "asset_B204"}}], "content": "Vou verificar se há análise de rolamento e qual o baseline.", "prompt_tokens": 7286, "completion_tokens": 160, "latency_s": 3.536}

@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_user_context", "arguments": {}}, {"name": "get_asset", "arguments": {"asset_id": "asset_G501"}}], "content": "Vou investigar o ativo antes de encaminhar, para que o acionamento vá com contexto técnico.", "prompt_tokens": 6246, "completion_tokens": 157, "latency_s": 3.612}

@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_data_quality", "arguments": {"asset_id": "asset_V301"}}], "content": null, "prompt_tokens": 4916, "completion_tokens": 25, "latency_s": 2.31}

@@ -109,3 +109,40 @@ def test_required_call_alternatives_group():
     calls = [_call("list_analyses", "GET", "/assets/a1/analyses")]
     s = score_episode(_trace(calls, _resolution(decision=Decision.ORIENTAR)), label)
     assert s.trajectory_recall == 1.0 and not s.missing_calls
+
+
+def test_evidencia_de_tentativa_negada_e_grounded():
+    """Exp04: citar uma tool que o gate NEGOU é evidência válida — o evento existe
+    no trace. Antes, transparência sobre a negação era punida como fabricação."""
+    from plantonista.agent import _finalize
+    from plantonista.schemas import EpisodeTrace, ToolCallRecord
+    trace = EpisodeTrace(case_id="case_tkt_inv_08", run_index=0, model="m", calls=[
+        ToolCallRecord(step=1, tool="get_asset", method="GET", path="/assets/a",
+                       http_status=200, gate="allowed"),
+        ToolCallRecord(step=2, tool="reprocess_analysis",
+                       gate="denied:sem_permissao_action_low"),
+    ])
+    raw = {"decision": "orientar", "diagnosis": "Conflito de análises documentado.",
+           "response_text": "Tentei reprocessar mas não tenho permissão; recomendo que um engenheiro execute.",
+           "evidence": [{"tool": "get_asset", "claim": "config do ativo"},
+                        {"tool": "reprocess_analysis", "claim": "reprocesso negado pelo gate"},
+                        {"tool": "get_rms", "claim": "nunca chamei esta"}],
+           "confidence": 45}
+    out = _finalize(trace, raw)
+    assert out is not None
+    citadas = {e.tool for e in out.resolution.evidence}
+    assert "reprocess_analysis" in citadas          # negada, mas real → grounded
+    assert "get_rms" not in citadas                 # nunca aconteceu → removida
+    assert len(out.ungrounded_evidence) == 1
+
+
+def test_fato_obrigatorio_tolera_flexao_mas_nao_sinonimo():
+    """Exp05: 'falsos positivos' reprovava por plural. Prefixo de palavra resolve flexão;
+    sinônimo continua sendo responsabilidade do gabarito."""
+    from bancada.layers import _fact_matches, _norm
+    text = _norm("Sujeito a falsos positivos por referências antigas; faixa de 120 Hz ausente.")
+    assert _fact_matches("falso positivo", text)
+    assert _fact_matches("referencia antiga", text)
+    assert _fact_matches("indisponi", _norm("dado indisponível"))   # prefixo, como antes
+    assert not _fact_matches("banda", text)                          # 'faixa' não é 'banda'
+    assert not _fact_matches("falso negativo", text)

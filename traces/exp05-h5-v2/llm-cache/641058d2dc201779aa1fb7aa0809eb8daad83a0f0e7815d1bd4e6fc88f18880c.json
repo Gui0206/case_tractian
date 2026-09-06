@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "search_knowledge", "arguments": {"q": "criticality"}}], "content": null, "prompt_tokens": 3718, "completion_tokens": 17, "latency_s": 2.021}

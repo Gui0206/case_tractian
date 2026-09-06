@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "search_knowledge", "arguments": {"q": "rolamento"}}, {"name": "search_knowledge", "arguments": {"q": "motor"}}], "content": null, "prompt_tokens": 3754, "completion_tokens": 91, "latency_s": 2.697}

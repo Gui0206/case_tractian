@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_user_context", "arguments": {}}, {"name": "get_asset", "arguments": {"asset_id": "asset_V301"}}], "content": null, "prompt_tokens": 3346, "completion_tokens": 144, "latency_s": 2.643}

@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "update_asset_config", "arguments": {"asset_id": "asset_V301", "changes": {"criticality": "medium"}, "justification": "Gestora de manutenção (usr_helena) informou que o ventilador de tiragem não é mais crítico para a produção; config atual está como high, alterando para medium conforme solicitação."}}], "content": null}

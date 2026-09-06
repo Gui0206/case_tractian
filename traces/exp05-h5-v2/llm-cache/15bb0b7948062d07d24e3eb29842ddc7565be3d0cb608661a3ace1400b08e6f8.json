@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "escalate_case", "arguments": {"justification": "O redutor asset_G501 quebrou fisicamente em campo e o sensor está offline com dados incompletos e sem baseline estabelecido."}}], "content": null, "prompt_tokens": 4277, "completion_tokens": 49, "latency_s": 2.916}

@@ -1,0 +1,27 @@
+flowchart LR
+    T["Ticket<br/>cases.json (17 casos)"] --> LLM
+    S["Seed<br/>find_seed(): mesmo azar sempre"] --> LLM
+
+    subgraph P["PLANTONISTA (agente)"]
+        SP["System prompt + skills<br/>dominio.md · politica.md · checklist"] --> LLM["Loop ReAct — LLM<br/>escolhe a próxima tool (16 tipadas)"]
+        LLM -->|"quer ler / agir"| G["Gate de política (código)<br/>permissões · justificativa · investigação mínima"]
+    end
+
+    G -->|"permitido → HTTP"| API["API industrial TRACTIAN<br/>ativos · análises · espectros · qualidade"]
+    API -.->|"envelope: mode, notes, data"| LLM
+
+    LLM -->|"final_answer<br/>orientar · agir · escalar"| TR[("traces.jsonl<br/>1 linha = 1 episódio<br/>o contrato entre os blocos")]
+
+    subgraph B["BANCADA (avaliação)"]
+        LB["labels.yaml<br/>gabarito escrito por humano"] -->|compara| L4["4 camadas determinísticas<br/>L1 trajetória · L2 argumentos<br/>L3 evidência · L4 decisão<br/>(+ L5 juiz LLM, opcional)"]
+        L4 --> OUT["scores.jsonl · relatorio.md · baseline.json<br/>pass@1 · pass^5 · ECE · matriz de escalonamento"]
+    end
+
+    TR -->|lê| L4
+    APP["app.py — demo Streamlit<br/>replay dos traces, sem chave"] -.->|lê| TR
+
+    OUT -.->|"ciclo de melhoria: regressão detectada →<br/>ajustar prompt/skills → rodar de novo"| SP
+
+    style TR stroke:#2a78d6,stroke-width:3px,color:#2a78d6
+    style P stroke-width:2px
+    style B stroke-width:2px

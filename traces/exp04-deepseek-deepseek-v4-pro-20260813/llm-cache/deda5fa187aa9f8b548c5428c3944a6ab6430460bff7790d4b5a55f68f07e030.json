@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "search_knowledge", "arguments": {"q": "rolamento motor principal forja"}}, {"name": "search_knowledge", "arguments": {"q": "torque aperto rolamento folga montagem"}}], "content": null}

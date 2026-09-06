@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "escalate_case", "arguments": {"justification": "Máquina quebrou em campo (redutor parado/quebrado), sensor pt_G501_de offline com dados desatualizados e incompletos (completude 18%), exigindo atendimento de campo e suporte especializado para avaliação física e restabelecimento da coleta."}}], "content": null}

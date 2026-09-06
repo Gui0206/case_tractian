@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "escalate_case", "arguments": {"justification": "Ativo crítico com sensor offline (sensor_status offline), dados desatualizados e incompletos (completude 0.18, SNR 3.1 dB) e histórico de análises inconclusivo. Cliente solicita intervenção presencial de campo."}}], "content": null, "prompt_tokens": 3994, "completion_tokens": 72, "latency_s": 2.087}

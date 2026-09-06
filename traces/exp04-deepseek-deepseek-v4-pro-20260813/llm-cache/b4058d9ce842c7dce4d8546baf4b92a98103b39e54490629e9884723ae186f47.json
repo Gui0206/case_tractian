@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "reprocess_analysis", "arguments": {"analysis_id": "an_9906", "justification": "Rolamento substituído em 2026-07-11 invalidou o baseline (maintenance_intervention); espectro de 2026-07-14 mostra BPFO em 0,5 mm/s, igual à referência (era 1,1 no insight). Reprocesso para reavaliar o insight pós-manutenção."}}], "content": null}

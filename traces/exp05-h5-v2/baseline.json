@@ -1,0 +1,84 @@
+{
+  "fingerprint": "b6335ea3f9de84b8|google/gemini-3.8-flash-20260902",
+  "label": "google/gemini-3.8-flash-20260902 n=5",
+  "created_at": "2026-09-06T18:17:25.132762+00:00",
+  "per_case": {
+    "case_tkt_inv_04": {
+      "successes": 5,
+      "n": 5
+    },
+    "case_tkt_inv_05": {
+      "successes": 1,
+      "n": 5
+    },
+    "case_tkt_inv_06": {
+      "successes": 4,
+      "n": 5
+    },
+    "case_tkt_inv_07": {
+      "successes": 5,
+      "n": 5
+    },
+    "case_tkt_inv_08": {
+      "successes": 5,
+      "n": 5
+    },
+    "case_tkt_inv_09": {
+      "successes": 5,
+      "n": 5
+    },
+    "case_tkt_inv_10": {
+      "successes": 5,
+      "n": 5
+    },
+    "case_tkt_inv_11": {
+      "successes": 5,
+      "n": 5
+    },
+    "case_tkt_inv_11b": {
+      "successes": 5,
+      "n": 5
+    },
+    "case_tkt_exe_12": {
+      "successes": 5,
+      "n": 5
+    },
+    "case_tkt_exe_16": {
+      "successes": 5,
+      "n": 5
+    },
+    "case_tkt_ctx_01": {
+      "successes": 5,
+      "n": 5
+    },
+    "case_tkt_ctx_02": {
+      "successes": 5,
+      "n": 5
+    },
+    "case_tkt_ctx_03": {
+      "successes": 5,
+      "n": 5
+    },
+    "case_tkt_exe_13": {
+      "successes": 5,
+      "n": 5
+    },
+    "case_tkt_exe_14": {
+      "successes": 5,
+      "n": 5
+    },
+    "case_tkt_exe_15": {
+      "successes": 5,
+      "n": 5
+    }
+  },
+  "aggregates": {
+    "pass_at_1": 0.9411764705882353,
+    "failure_decomposition": {
+      "L3_evidencia": 5
+    },
+    "ece": 0.3088,
+    "missed_escalation": 0,
+    "over_escalation": 0
+  }
+}

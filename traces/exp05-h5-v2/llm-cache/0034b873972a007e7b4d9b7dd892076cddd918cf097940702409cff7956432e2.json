@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_model", "arguments": {"model_id": "mdl_vib_v3"}}], "content": null, "prompt_tokens": 5239, "completion_tokens": 24, "latency_s": 2.06}

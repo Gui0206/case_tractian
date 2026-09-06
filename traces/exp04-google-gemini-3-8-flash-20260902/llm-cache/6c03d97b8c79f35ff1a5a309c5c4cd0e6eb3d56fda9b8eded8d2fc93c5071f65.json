@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_baseline", "arguments": {"asset_id": "asset_S420"}}, {"name": "get_spectrum", "arguments": {"asset_id": "asset_S420"}}, {"name": "get_analysis", "arguments": {"analysis_id": "an_9903"}}], "content": null}

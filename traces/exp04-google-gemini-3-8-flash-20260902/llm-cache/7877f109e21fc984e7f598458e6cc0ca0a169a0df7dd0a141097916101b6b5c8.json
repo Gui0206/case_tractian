@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "list_analyses", "arguments": {"asset_id": "asset_V301"}}, {"name": "search_knowledge", "arguments": {"q": "limiar de alarme baseline rms"}}], "content": null}

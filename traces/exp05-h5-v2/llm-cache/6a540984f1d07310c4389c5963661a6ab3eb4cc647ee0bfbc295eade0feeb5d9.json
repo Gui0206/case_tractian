@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "reprocess_analysis", "arguments": {"analysis_id": "an_9906", "justification": "Reprocessamento solicitado apos manutencao fisica com troca de rolamento concluida ha 3 dias e status stale da analise."}}], "content": null, "prompt_tokens": 6961, "completion_tokens": 57, "latency_s": 2.566}

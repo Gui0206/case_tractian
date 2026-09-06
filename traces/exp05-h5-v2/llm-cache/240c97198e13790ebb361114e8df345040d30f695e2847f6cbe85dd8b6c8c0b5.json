@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_baseline", "arguments": {"asset_id": "asset_B204"}}], "content": null, "prompt_tokens": 4080, "completion_tokens": 45, "latency_s": 2.033}

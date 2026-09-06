@@ -1,0 +1,1 @@
+{"tool_calls": [{"name": "get_data_quality", "arguments": {"asset_id": "asset_G501"}}, {"name": "get_rms", "arguments": {"asset_id": "asset_G501"}}, {"name": "get_model", "arguments": {"model_id": "mdl_vib_v3"}}, {"name": "get_spectrum", "arguments": {"asset_id": "asset_G501"}}], "content": null, "prompt_tokens": 3814, "completion_tokens": 95, "latency_s": 2.715}
